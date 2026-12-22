@@ -1,1 +1,0 @@
-give @s minecraft:bucket[minecraft:custom_data={ajjgui:{widget:"itembin",fixed:1b,command:"function ajjgui:demo/output/itembin/basic"}},minecraft:item_name={text:"Item Bin"}]

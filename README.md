@@ -1,6 +1,6 @@
 # A Data-Driven GUI Library for Minecraft Mapmaking
 
-> **AVAILABLE ON 26.2**
+> **AVAILABLE ON 26.3**
 >
 > **Click [here](https://github.com/AjjMC/ajjgui/archive/refs/heads/main.zip) to download.**
 >
@@ -351,7 +351,7 @@ An *itembin*:
 
 ### Itemslot
 
-The *itemslot* is a widget that stores items inserted by the player in a particular slot in the GUI. Once one or more stacked items are inserted, the current ones occupying the slot (if any) are replaced and returned to the player's inventory. When the *itemslot* is not being used, a placeholder item occupies the slot. This is stored in the ``ajjgui.placeholder`` SNBT. The maximum number of items in an *itemslot* is stored in the ``ajjgui.size`` SNBT, which cannot be larger than ``99``. Any excess items are returned to the player. Whether an *itemslot* has an item in it is determined by the ``ajjgui.state`` SNBT.
+The *itemslot* is a widget that stores items inserted by the player in a particular slot in the GUI. Once one or more stacked items are inserted, the current ones occupying the slot (if any) are replaced and returned to the player's inventory. When the *itemslot* is not being used, a placeholder item occupies the slot. This is stored in the ``ajjgui.placeholder`` SNBT. Whether an *itemslot* has an item in it is determined by the ``ajjgui.state`` SNBT.
 
 | Item SNBT              | Default                   | Type           |
 |:-----------------------|:--------------------------|:---------------|
@@ -362,7 +362,6 @@ The *itemslot* is a widget that stores items inserted by the player in a particu
 | ``ajjgui.page``        | N/A                       | Byte           |
 | ``ajjgui.placeholder`` | Required                  | Compound       |
 | ``ajjgui.relative``    | ``0b``                    | Byte (Boolean) |
-| ``ajjgui.size``        | ``99``                    | Int            |
 | ``ajjgui.state``       | ``0``                     | Int            |
 | ``ajjgui.widget``      | Required (``"itemslot"``) | String         |
 
@@ -374,28 +373,22 @@ The *itemslot* is a widget that stores items inserted by the player in a particu
 
 #### Examples
 
-1. An empty *itemslot* with a default placeholder item identical to the one specified in ``ajjgui.placeholder`` and a stack size of ``99``:
+1. An empty *itemslot* with a default placeholder item identical to the one specified in ``ajjgui.placeholder``:
 
     ```
-    /give @p minecraft:gray_stained_glass_pane[minecraft:custom_data={ajjgui:{widget:"itemslot",placeholder:{id:"minecraft:gray_stained_glass_pane",count:1,components:{"minecraft:item_name":{text:"Empty"}}},size:99}},minecraft:item_name={text:"Empty"}]
+    /give @p minecraft:gray_stained_glass_pane[minecraft:custom_data={ajjgui:{widget:"itemslot",placeholder:{id:"minecraft:gray_stained_glass_pane",count:1,components:{"minecraft:item_name":{text:"Empty"}}}}},minecraft:item_name={text:"Empty"}]
     ```
 
-2. An empty *itemslot* with a default placeholder item identical to the one specified in ``ajjgui.placeholder`` and a stack size of ``16``:
+2. An empty *itemslot* with a default placeholder item different from the one specified in ``ajjgui.placeholder``:
 
     ```
-    /give @p minecraft:gray_stained_glass_pane[minecraft:custom_data={ajjgui:{widget:"itemslot",placeholder:{id:"minecraft:gray_stained_glass_pane",count:1,components:{"minecraft:item_name":{text:"Empty"}}},size:16}},minecraft:item_name={text:"Empty"}]
+    /give @p minecraft:white_stained_glass_pane[minecraft:custom_data={ajjgui:{widget:"itemslot",placeholder:{id:"minecraft:gray_stained_glass_pane",count:1,components:{"minecraft:item_name":{text:"Empty"}}}}},minecraft:item_name={text:"Default"}]
     ```
 
-3. An empty *itemslot* with a default placeholder item different from the one specified in ``ajjgui.placeholder`` and a stack size of ``99``:
+3. An *itemslot* with an item in it by default. The value of ``ajjgui.state`` is set to ``1`` as the slot is occupied:
 
     ```
-    /give @p minecraft:white_stained_glass_pane[minecraft:custom_data={ajjgui:{widget:"itemslot",placeholder:{id:"minecraft:gray_stained_glass_pane",count:1,components:{"minecraft:item_name":{text:"Empty"}}},size:99}},minecraft:item_name={text:"Default"}]
-    ```
-
-4. An *itemslot* with an item in it by default and a stack size of ``99``. The value of ``ajjgui.state`` is set to ``1`` as the slot is occupied:
-
-    ```
-    /give @p minecraft:diamond[minecraft:custom_data={ajjgui:{widget:"itemslot",placeholder:{id:"minecraft:gray_stained_glass_pane",count:1,components:{"minecraft:item_name":{text:"Empty"}}},size:99,state:1}}]
+    /give @p minecraft:diamond[minecraft:custom_data={ajjgui:{widget:"itemslot",placeholder:{id:"minecraft:gray_stained_glass_pane",count:1,components:{"minecraft:item_name":{text:"Empty"}}},state:1}}]
     ```
 
 <p align = "center">
@@ -597,7 +590,7 @@ Each of the widgets discussed previously, excluding the *placeholder*, can be ma
 4. An *itemslot* that only works if clicked by a player with the ``name.tag`` scoreboard tag:
 
     ```
-    /give @p minecraft:gray_stained_glass_pane[minecraft:custom_data={ajjgui:{widget:"itemslot",placeholder:{id:"minecraft:gray_stained_glass_pane",count:1,components:{"minecraft:item_name":{text:"Empty"}}},size:99,lock:"name.tag"}},minecraft:item_name={text:"Empty"}]
+    /give @p minecraft:gray_stained_glass_pane[minecraft:custom_data={ajjgui:{widget:"itemslot",placeholder:{id:"minecraft:gray_stained_glass_pane",count:1,components:{"minecraft:item_name":{text:"Empty"}}},lock:"name.tag"}},minecraft:item_name={text:"Empty"}]
     ```
 
 ## Porting GUIs to Players

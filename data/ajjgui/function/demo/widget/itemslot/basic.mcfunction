@@ -1,0 +1,1 @@
+give @s minecraft:gray_stained_glass_pane[minecraft:custom_data={ajjgui:{widget:"itemslot",placeholder:{id:"minecraft:gray_stained_glass_pane",count:1,components:{"minecraft:item_name":{text:"Empty"}}},command:"function ajjgui:demo/output/itemslot/basic"}},minecraft:item_name={text:"Empty"}]

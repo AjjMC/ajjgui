@@ -1,1 +1,0 @@
-give @s minecraft:gray_dye[minecraft:custom_data={ajjgui:{widget:"switch",items:[{id:"minecraft:gray_dye",count:1,components:{"minecraft:item_name":{text:"State 0"}}},{id:"minecraft:lime_dye",count:1,components:{"minecraft:item_name":{text:"State 1"}}}],command:"function ajjgui:demo/output/switch/2-state"}},minecraft:item_name={text:"State 0"}]

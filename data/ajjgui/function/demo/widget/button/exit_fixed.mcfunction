@@ -1,1 +1,0 @@
-give @s minecraft:barrier[minecraft:custom_data={ajjgui:{widget:"button",fixed:1b,exit:1b,command:"function ajjgui:demo/output/button/exit"}},minecraft:item_name={text:"Exit"},minecraft:rarity=common]

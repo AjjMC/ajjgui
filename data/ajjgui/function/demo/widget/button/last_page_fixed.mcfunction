@@ -1,1 +1,0 @@
-give @s minecraft:arrow[minecraft:custom_data={ajjgui:{widget:"button",page:-1b,fixed:1b,command:"function ajjgui:demo/output/button/last_page"}},minecraft:item_name={text:"Go to Last Page"}]
