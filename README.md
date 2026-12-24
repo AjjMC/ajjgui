@@ -134,7 +134,7 @@ More information about [changing GUI pages](#changing-gui-pages), [exiting GUIs]
 
 ### Counter
 
-The *counter* is a widget that changes to a different count of the same item when clicked, following a value sequence. The value sequence is specified in the ``ajjgui.values`` SNBT. The default value is the one initially used upon creation of the widget. Once a *counter* in its default state is clicked, it changes to the second value in the list and so on. Hence, the first one is not used until the end of the first cycle. After one cycle, the first value is always used instead of the default one. The current state of a *counter* is stored in the ``ajjgui.state`` SNBT.
+The *counter* is a widget that changes to a different count of the same item when clicked, following a value sequence. The value sequence is specified in the ``ajjgui.values`` SNBT. The default value is the one initially used upon creation of the widget. Once a *counter* in its default state is clicked, it changes to the second value in the list and so on. The first value is not used until the end of the first cycle. After one cycle, the first value is always used instead of the default one. The current state of a *counter* is stored in the ``ajjgui.state`` SNBT.
 
 | Item SNBT           | Default                  | Type           |
 |:--------------------|:-------------------------|:---------------|
@@ -192,7 +192,7 @@ where N is the number of states.
 
 ### Switch
 
-The *switch* is a widget that changes to a different item when clicked, following an item sequence. The item sequence is specified in the ``ajjgui.items`` SNBT. The default item is the one initially used upon creation of the widget. Once a *switch* in its default state is clicked, it changes to the second item in the list and so on. Hence, the first one is not used until the end of the first cycle. After one cycle, the first item is always used instead of the default one. The current state of a *switch* is stored in the ``ajjgui.state`` SNBT.
+The *switch* is a widget that changes to a different item when clicked, following an item sequence. The item sequence is specified in the ``ajjgui.items`` SNBT. The default item is the one initially used upon creation of the widget. Once a *switch* in its default state is clicked, it changes to the second item in the list and so on. The first item is not used until the end of the first cycle. After one cycle, the first item is always used instead of the default one. The current state of a *switch* is stored in the ``ajjgui.state`` SNBT.
 
 | Item SNBT           | Default                 | Type           |
 |:--------------------|:------------------------|:---------------|
@@ -237,7 +237,7 @@ where N is the number of states.
 4. A *switch* changing between states "State 0" and "State 1", starting with "State 1". The default item is the same as the first item in ``ajjgui.items`` (now rearranged). The value of ``ajjgui.state`` is set to ``1`` to match the state:
 
     ```
-    /give @p minecraft:lime_dye[minecraft:custom_data={ajjgui:{widget:"switch",items:[{id:"minecraft:lime_dye",count:1,components:{"minecraft:item_name":{text:"State 1"}}},{id:"minecraft:gray_dye",count:1,components:{"minecraft:item_name":{text:"State 0"}}},{id:"minecraft:purple_dye",count:1,components:{"minecraft:item_name":{text:"State 2"}}}],state:1}},minecraft:item_name={text:"State 1"}]
+    /give @p minecraft:lime_dye[minecraft:custom_data={ajjgui:{widget:"switch",items:[{id:"minecraft:lime_dye",count:1,components:{"minecraft:item_name":{text:"State 1"}}},{id:"minecraft:gray_dye",count:1,components:{"minecraft:item_name":{text:"State 0"}}}],state:1}},minecraft:item_name={text:"State 1"}]
     ```
 
 <p align = "center">
@@ -250,7 +250,7 @@ where N is the number of states.
 
 ### Radio Button
 
-The *radio button* is a widget that changes between a disabled and an enabled state item when clicked. It comes in groups in which only one widget can be enabled at a time, with the rest being disabled. Each item is specified in the ``ajjgui.disabled`` and ``ajjgui.enabled`` SNBT. The default item is the one initially used upon creation of the widget. Once a *radio button* is clicked, it changes to the item corresponding to its enabled state, and all the other *radio button* widgets with the same group ID change to their disabled state. The group ID of a *radio button* is stored in the ``ajjgui.group`` SNBT. The current state of a *radio button* is stored in the ``ajjgui.state`` SNBT.
+The *radio button* is a widget that changes between a disabled state item and an enabled state item when clicked. It comes in groups in which only one widget can be enabled at a time, with the remaining widgets being disabled. Each item is specified in the ``ajjgui.disabled`` and ``ajjgui.enabled`` SNBT. The default item is the one initially used upon creation of the widget. Once a *radio button* is clicked, it changes to the item corresponding to its enabled state, and all the other *radio button* widgets with the same group ID change to their disabled state. The group ID of a *radio button* is stored in the ``ajjgui.group`` SNBT. The current state of a *radio button* is stored in the ``ajjgui.state`` SNBT.
 
 | Item SNBT           | Default                      | Type           |
 |:--------------------|:-----------------------------|:---------------|
@@ -302,7 +302,7 @@ The *radio button* is a widget that changes between a disabled and an enabled st
 
 ### Item Bin
 
-The *item bin* is a widget that clears all items inserted by the player in a particular slot in the GUI.
+The *item bin* is a widget that clears all items inserted by the player in a given GUI slot.
 
 | Item SNBT           | Default                  | Type           |
 |:--------------------|:-------------------------|:---------------|
@@ -341,7 +341,7 @@ An *item bin*:
 
 ### Item Slot
 
-The *item slot* is a widget that stores items inserted by the player in a particular slot in the GUI. Once one or more stacked items are inserted, items already occupying the slot (if any) are replaced and returned to the player's inventory. When the *item slot* is empty, a placeholder item occupies the slot. This is stored in the ``ajjgui.placeholder`` SNBT. Whether an *item slot* has an item in it is determined by the ``ajjgui.state`` SNBT.
+The *item slot* is a widget that stores items inserted by the player in a given GUI slot. When one or more items are inserted, items already occupying the slot (if any) are replaced and returned to the player's inventory. When the *item slot* is empty, a placeholder item occupies the slot. This is stored in the ``ajjgui.placeholder`` SNBT. Whether an *item slot* has an item in it is determined by the ``ajjgui.state`` SNBT.
 
 | Item SNBT              | Default                   | Type           |
 |:-----------------------|:--------------------------|:---------------|
@@ -394,7 +394,7 @@ The *item slot* is a widget that stores items inserted by the player in a partic
 
 ### Scroll Button
 
-The *scroll button* is a widget that cycles one or more lists of *static* widgets (see note) across respective GUI slot lists when clicked. This allows for additional space in the GUI. Each widget list is specified in the ``ajjgui.widgets`` SNBT. The slot list associated with each widget list is specified in the ``ajjgui.slots`` SNBT. The *scroll button* also contains the entire functionality of the *switch*, including the ``ajjgui.items`` and ``ajjgui.state`` SNBT.
+The *scroll button* is a widget that cycles one or more lists of *static* widgets (see note) into their corresponding GUI slot lists when clicked. This allows for additional space in the GUI. Each widget list is specified in the ``ajjgui.widgets`` SNBT. The slot list associated with each widget list is specified in the ``ajjgui.slots`` SNBT. The *scroll button* also contains the entire functionality of the *switch*, including the ``ajjgui.items`` and ``ajjgui.state`` SNBT.
 
 | Item SNBT           | Default                       | Type               |
 |:--------------------|:------------------------------|:-------------------|
@@ -582,7 +582,7 @@ Each of the widgets discussed previously, excluding the *placeholder*, can be ma
 
 ## Porting GUIs to Players
 
-Compiled GUIs can create copies for specific players. ``/function ajjgui:__port {player:<player_uuid>,id:<gui_id>}`` ports the nearest GUI to a player, to be accessed using ``/function ajjgui:__open {player:<player_uuid>,id:<gui_id>}``. Both commands receive two macro arguments: a player UUID "player", as an Int array, and a unique GUI ID "id" for the player's GUI. The UUID of the executing player is instead used with ``/function ajjgui:__portself {id:<gui_id>}`` and ``/function ajjgui:__openself {id:<gui_id>}``, which only require a GUI ID.
+Compiled GUIs can create copies for specific players. ``/function ajjgui:__port {player:<player_uuid>,id:<gui_id>}`` ports the nearest GUI to a player, to be accessed using ``/function ajjgui:__open {player:<player_uuid>,id:<gui_id>}``. Both commands receive two macro arguments: a player UUID "player" represented as an Int array and a unique GUI ID "id" for the player's GUI. The UUID of the executing player is instead used with ``/function ajjgui:__portself {id:<gui_id>}`` and ``/function ajjgui:__openself {id:<gui_id>}``, which only require a GUI ID.
 
 #### Example
 
@@ -598,7 +598,7 @@ Compiled GUIs can create copies for specific players. ``/function ajjgui:__port 
     /function ajjgui:_openself {id:"settings"}
     ```
 
-2. By specifying a UUID, offline players can be targeted, and a player can open someone else's GUI. For example, player "Ajj" has the UUID ``[I; -1547620582, -1960489320, -1638997249, 1765947055]``. The following command can be used to port the nearest GUI to Ajj. A single underscore is used to hide command feedback:
+2. By specifying a UUID, players offline or online can be targeted, and a player can open someone else's GUI. For example, player "Ajj" has the UUID ``[I; -1547620582, -1960489320, -1638997249, 1765947055]``. The following command can be used to port the nearest GUI to Ajj. A single underscore is used to hide command feedback:
 
     ```
     /function ajjgui:_port {player:[I;-1547620582,-1960489320,-1638997249,1765947055],id:"settings"}
@@ -618,7 +618,7 @@ Compiled GUIs can create copies for specific players. ``/function ajjgui:__port 
 
 ## Advanced: Modifying GUIs Post-Compilation
 
-There is a marker entity with the scoreboard tag ``"ajjgui.gui_origin"`` for block entity GUIs, located at the container coordinates, and ``"ajjgui.gui_ported"`` for chest boat GUIs, riding the chest boat. GUIs used at a specific tick temporarily have the ``"ajjgui.gui_active"`` scoreboard tag on their marker. This marker stores the page value in its ``ajjgui.page`` score, the container name in its ``data.custom_name`` SNBT and the page list in its ``data.gui`` SNBT. Each element corresponds to a page and stores widgets in the same format used by containers. If the available widgets do not already support a particular functionality, the page number and widget SNBT may be modified post-compilation to achieve desired results. This would, for example, be needed if one wanted to modify a GUI without prior user interaction (i.e., without triggering a widget with the ``ajjgui.page`` or ``ajjgui.command`` SNBT). If the modification command is not triggered by a player using a GUI (i.e., with the ``ajjgui.command`` SNBT), ``/function ajjgui:_reload`` must follow in the same tick for any changes to be reflected in the GUI.
+There is a marker entity with the scoreboard tag ``"ajjgui.gui_origin"`` for block entity GUIs, located at the container coordinates, and ``"ajjgui.gui_ported"`` for chest boat GUIs, riding the chest boat. GUIs used during a given tick temporarily have the ``"ajjgui.gui_active"`` scoreboard tag on their marker. This marker stores the page value in its ``ajjgui.page`` score, the container name in its ``data.custom_name`` SNBT, and the page list in its ``data.gui`` SNBT. Each element corresponds to a page and stores widgets in the same format used by containers. If the available widgets do not already support a particular functionality, the page number and widget SNBT may be modified post-compilation to achieve desired results. This is needed, for example, if one wants to modify a GUI without prior user interaction (i.e., without triggering a widget with the ``ajjgui.page`` or ``ajjgui.command`` SNBT). If the modification command is not triggered by a player interacting with a GUI (i.e., with the ``ajjgui.command`` SNBT), ``/function ajjgui:_reload`` must follow in the same tick for any changes to be reflected in the GUI.
 
 #### Examples
 
