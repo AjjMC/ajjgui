@@ -1,6 +1,6 @@
 # A Data-Driven GUI Library for Minecraft Mapmaking
 
-> **AVAILABLE ON 26.3**
+> **AVAILABLE ON 26.4.1**
 >
 > **Click [here](https://github.com/AjjMC/ajjgui/archive/refs/heads/main.zip) to download.**
 >
@@ -18,18 +18,10 @@
 
 ## Overview
 
-This datapack allows mapmakers to create and maintain complex and robust item-based GUIs in-game. This is achieved by dragging and dropping items with custom SNBT in containers within a world, which the datapack can use to generate GUIs. It functions as a black box that treats each item as a graphical widget with predefined properties, and the user is not expected to modify any files. Two types of GUIs can be created:
+This datapack allows mapmakers to create item-based GUIs in-game. This is achieved by dragging and dropping items with custom SNBT in containers within a world, which the datapack can use to generate GUIs. It functions as a black box that treats each item as a graphical widget with predefined properties, and the user is not expected to modify any files. Two types of GUIs can be created:
 
 * **Block Entity GUIs:** Placed at a fixed position and shared by all players. These are generated upon compilation.
-* **Chest Boat GUIs:** Retrieved from a database and accessible anywhere by specified players only. These are obtained directly from the above by [porting GUIs to players](#porting-guis-to-players).
-
-Benefits:
-
-* SNBT standard for quick and easy creation of advanced item-based GUIs.
-* Completely in-game workflow, with the entire datapack being a black box that the mapmaker can ignore.
-* Robust design, support for multiplayer, including personalized GUIs, and no interference with player inventories.
-* Complete documentation, in-game tutorial, and demos.
-* 5+ years of continuous maintenance, built with the most up-to-date practices, and powering prominent maps officially featured on Minecraft Realms.
+* **Chest Boat GUIs:** Retrieved from a database and accessible anywhere by specified players only. These are obtained directly from the above by porting them to players.
 
 ## Installing
 
@@ -63,9 +55,7 @@ The datapack can be installed by running ``/function ajjgui:__install`` at any l
 
 ## Creating a GUI
 
-The datapack adopts the concept of [graphical widgets](https://en.wikipedia.org/wiki/Graphical_widget), present in real-world user interfaces. Within the scope of Minecraft's item-based GUIs, and this datapack specifically, every item in a GUI corresponds to an interactive element (e.g., a button).
-
-There are 8 types of GUI widgets available:
+Every item in a GUI corresponds to an interactive element (e.g., a button). There are 8 types of GUI widgets available:
 
 * [Placeholder](#placeholder)
 * [Button](#button)
@@ -84,7 +74,7 @@ An in-game tutorial on how to create a GUI is available via ``/function ajjgui:_
 > Some of the following commands are too long to fit in the chat box and need to be executed using a command block.
 
 > [!IMPORTANT]
-> For custom SNBT, it is important to check that the right data types are being used (e.g., ``{ajjgui:{exit:1b}}`` and not ``{ajjgui:{exit:1}}``), that values are within the specified range (e.g., ``{ajjgui:{exit:1b}}`` and not ``{ajjgui:{exit:2b}}``, where ``ajjgui.exit`` here can only be ``0b`` or ``1b``). The GUI compiler is only capable of initializing required SNBT with default values and does not correct errors. While there are cases where errors in custom SNBT, such as incorrect data types, may be internally resolved by the datapack at later stages, this behavior is inconsistent and must not be assumed.
+> For custom SNBT, it is important to check that the right data types are being used (e.g., ``{ajjgui:{exit:1b}}`` and not ``{ajjgui:{exit:1}}``) and that values are within the specified range (e.g., ``{ajjgui:{exit:1b}}`` and not ``{ajjgui:{exit:2b}}``, where ``ajjgui.exit`` here can only be ``0b`` or ``1b``).
 
 > [!NOTE]
 > The ``ajjgui.command``, ``ajjgui.exit``, ``ajjgui.fixed``, ``ajjgui.lock``, ``ajjgui.page``, and ``ajjgui.relative`` SNBT are covered separately in later sections.
@@ -116,7 +106,7 @@ A *placeholder*:
 > If a GUI slot is empty, it is set to a light gray stained glass pane *placeholder* with a hidden tooltip.
 
 > [!TIP]
-> If the ``ajjgui.widget`` SNBT of any item is not specified, it is set to ``"placeholder"`` by default. Therefore, the entire ``ajjgui`` argument for any *placeholder* is optional.
+> If the ``ajjgui.widget`` SNBT of any item is not specified, it is set to ``"placeholder"`` by default.
 
 ### Button
 
@@ -404,7 +394,7 @@ The *itemslot* is a widget that stores items inserted by the player in a particu
 
 ### Scrollbutton
 
-The *scrollbutton* is a widget that cycles one or more lists of *static* widgets (see notes) across respective GUI slot lists when clicked. This allows for additional space in the GUI. Each widget list is specified in the ``ajjgui.widgets`` SNBT. Within each widget list, widgets are added in the order they appear in. The slot list associated with each widget list is specified in the ``ajjgui.slots`` SNBT. Within each slot list, slots are added in the order they are occupied by the respective widget list. The *scrollbutton* also contains the entire functionality of the *switch*, including the ``ajjgui.items`` and ``ajjgui.state`` SNBT.
+The *scrollbutton* is a widget that cycles one or more lists of *static* widgets (see note) across respective GUI slot lists when clicked. This allows for additional space in the GUI. Each widget list is specified in the ``ajjgui.widgets`` SNBT. Within each widget list, widgets are added in the order they appear in. The slot list associated with each widget list is specified in the ``ajjgui.slots`` SNBT. Within each slot list, slots are added in the order they are occupied by the respective widget list. The *scrollbutton* also contains the entire functionality of the *switch*, including the ``ajjgui.items`` and ``ajjgui.state`` SNBT.
 
 | Item SNBT           | Default                       | Type               |
 |:--------------------|:------------------------------|:-------------------|
@@ -446,9 +436,6 @@ A *scrollbutton* cycling 6 buttons across GUI slots 11, 12, 13, and 14. Each but
 
 > [!IMPORTANT]
 > The *scrollbutton* only supports the *placeholder*, *button*, and *itembin* widgets.
-
-> [!TIP]
-> If the ``ajjgui.widget`` SNBT of any widget is not specified, it is set to ``"placeholder"`` by default. Therefore, the entire ``ajjgui`` argument for any *placeholder* is optional. This, by extension, applies to a *placeholder* widget specified in the ``ajjgui.widgets`` SNBT of the *scrollbutton*.
 
 ## Changing GUI Pages
 
@@ -678,9 +665,6 @@ There is a marker entity with the scoreboard tag ``"ajjgui.gui_origin"`` for blo
 
 > [!IMPORTANT]
 > Widgets with the ``ajjgui.fixed`` SNBT set to ``1b`` are passed on to a new page only when it is loaded by clicking on a widget that has the ``ajjgui.page`` SNBT. Changing a page post-compilation therefore does not properly handle fixed widgets.
-
-> [!NOTE]
-> Decompiling a GUI resets it to its state before compilation.
 
 ## License
 
