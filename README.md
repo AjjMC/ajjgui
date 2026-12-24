@@ -66,7 +66,7 @@ Every item in a GUI corresponds to an interactive element (e.g., a button). Ther
 * [Item Slot](#item-slot)
 * [Scroll Button](#scroll-button)
 
-An in-game tutorial on how to create a GUI is available via ``/function ajjgui:__tutorial``. The tutorial provides the player with premade demo widgets to experiment with. Multiple examples are given, both here and in-game, to improve understanding of their custom SNBT. The following section explains all the different types of widgets available and how they can be customized. Once obtained, these items can be placed inside shulker boxes, with each shulker box corresponding to a different GUI page. The shulker boxes can be arranged based on their page number and compiled to build a functional GUI in-game. This manual can be accessed with ``/function ajjgui:__manual``.
+An in-game tutorial on how to create a GUI is available via ``/function ajjgui:__tutorial``. The tutorial provides the player with premade demo widgets to experiment with. The following section explains all the different types of widgets available and how they can be customized. Once obtained, these items can be placed inside shulker boxes, with each shulker box corresponding to a different GUI page. The shulker boxes can be arranged based on their page number and compiled to build a functional GUI in-game. This manual can be accessed with ``/function ajjgui:__manual``.
 
 ## List of GUI Widgets
 
@@ -74,7 +74,7 @@ An in-game tutorial on how to create a GUI is available via ``/function ajjgui:_
 > Some of the following commands are too long to fit in the chat box and need to be executed using a command block.
 
 > [!IMPORTANT]
-> For custom SNBT, it is important to check that the right data types are being used (e.g., ``{ajjgui:{exit:1b}}`` and not ``{ajjgui:{exit:1}}``) and that values are within the specified range (e.g., ``{ajjgui:{exit:1b}}`` and not ``{ajjgui:{exit:2b}}``, where ``ajjgui.exit`` here can only be ``0b`` or ``1b``).
+> For custom SNBT, it is important that the right data types are being used (e.g., ``{ajjgui:{exit:1b}}`` and not ``{ajjgui:{exit:1}}``) and that values are within the specified range (e.g., ``{ajjgui:{exit:1b}}`` and not ``{ajjgui:{exit:2b}}``, where ``ajjgui.exit`` here can only be ``0b`` or ``1b``).
 
 > [!NOTE]
 > The ``ajjgui.command``, ``ajjgui.exit``, ``ajjgui.fixed``, ``ajjgui.lock``, ``ajjgui.page``, and ``ajjgui.relative`` SNBT are covered separately in later sections.
@@ -394,7 +394,7 @@ The *item slot* is a widget that stores items inserted by the player in a given 
 
 ### Scroll Button
 
-The *scroll button* is a widget that cycles one or more lists of *static* widgets (see note) into their corresponding GUI slot lists when clicked. This allows for additional space in the GUI. Each widget list is specified in the ``ajjgui.widgets`` SNBT. The slot list associated with each widget list is specified in the ``ajjgui.slots`` SNBT. The *scroll button* also contains the entire functionality of the *switch*, including the ``ajjgui.items`` and ``ajjgui.state`` SNBT.
+The *scroll button* is a widget that cycles one or more lists of *static* widgets (see note) into their corresponding GUI slot lists when clicked. Each widget list is specified in the ``ajjgui.widgets`` SNBT. The slot list associated with each widget list is specified in the ``ajjgui.slots`` SNBT. The *scroll button* also contains the entire functionality of the *switch*, including the ``ajjgui.items`` and ``ajjgui.state`` SNBT.
 
 | Item SNBT           | Default                       | Type               |
 |:--------------------|:------------------------------|:-------------------|
@@ -661,7 +661,7 @@ There is a marker entity with the scoreboard tag ``"ajjgui.gui_origin"`` for blo
 > The GUI compiler adds the ``ajjgui.meta`` SNBT to each widget. This must not be changed when modifying SNBT after compilation.
 
 > [!IMPORTANT]
-> Widgets with the ``ajjgui.fixed`` SNBT set to ``1b`` are retained in a new page only when it is loaded by clicking on a widget that has the ``ajjgui.page`` SNBT. Changing a page post-compilation therefore does not properly handle fixed widgets.
+> Widgets with the ``ajjgui.fixed`` SNBT set to ``1b`` are retained in a new page only when it is loaded by clicking on a widget that has the ``ajjgui.page`` SNBT. Changing a page post-compilation does not properly handle fixed widgets.
 
 ## License
 
