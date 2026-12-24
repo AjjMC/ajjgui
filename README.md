@@ -158,25 +158,25 @@ where N is the number of states.
 
 #### Examples
 
-1. A *counter* repeating the sequence 1 to 16, starting with 1. The default value is the same as the first value in ``ajjgui.values``:
+1. A *counter* beginning with 1, followed by 2 through 16, then repeating 1 through 16. The default value matches the first value in ``ajjgui.values``:
 
     ```
     /give @p minecraft:black_stained_glass_pane[minecraft:custom_data={ajjgui:{widget:"counter",values:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]}},minecraft:item_name={text:"Counter Value"}] 1
     ```
 
-2. A *counter* repeating the sequence 1 to 4, starting with 1. The default value is the same as the first value in ``ajjgui.values``:
+2. A *counter* beginning with 1, followed by 2 through 4, then repeating 1 through 4. The default value matches the first value in ``ajjgui.values``:
 
     ```
     /give @p minecraft:black_stained_glass_pane[minecraft:custom_data={ajjgui:{widget:"counter",values:[1,2,3,4]}},minecraft:item_name={text:"Counter Value"}] 1
     ```
 
-3. A *counter* beginning with a default value of 64, followed by the sequence 2 to 16, that continues by repeating the sequence 1 to 16:
+3. A *counter* beginning with 64, followed by 2 through 16, then repeating 1 through 16:
 
     ```
     /give @p minecraft:black_stained_glass_pane[minecraft:custom_data={ajjgui:{widget:"counter",values:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]}},minecraft:item_name={text:"Counter Value"}] 64
     ```
 
-4. A *counter* repeating the sequence 1 to 16, starting with 16. The default value is the same as the first value in ``ajjgui.values`` (now rearranged). The value of ``ajjgui.state`` is set to ``15`` to match the state:
+4. A *counter* beginning with 16, followed by 1 through 15, then repeating 16 through 15. The default value matches the first value in ``ajjgui.values`` (now rearranged). The value of ``ajjgui.state`` is set to ``15``:
 
     ```
     /give @p minecraft:black_stained_glass_pane[minecraft:custom_data={ajjgui:{widget:"counter",values:[16,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],state:15}},minecraft:item_name={text:"Counter Value"}] 16
@@ -216,25 +216,25 @@ where N is the number of states.
 
 #### Examples
 
-1. A *switch* changing between states "State 0" and "State 1", starting with "State 0". The default item is the same as the first item in ``ajjgui.items``:
+1. A *switch* beginning with "State 0", followed by "State 1", then repeating "State 0" and "State 1". The default item matches the first item in ``ajjgui.items``:
 
     ```
     /give @p minecraft:gray_dye[minecraft:custom_data={ajjgui:{widget:"switch",items:[{id:"minecraft:gray_dye",count:1,components:{"minecraft:item_name":{text:"State 0"}}},{id:"minecraft:lime_dye",count:1,components:{"minecraft:item_name":{text:"State 1"}}}]}},minecraft:item_name={text:"State 0"}]
     ```
 
-2. A *switch* changing between states "State 0", "State 1", and "State 2", starting with "State 0". The default item is the same as the first item in ``ajjgui.items``:
+2. A *switch* beginning with "State 0", followed by "State 1" and "State 2", then repeating "State 0", "State 1", and "State 2". The default item matches the first item in ``ajjgui.items``:
 
     ```
     /give @p minecraft:gray_dye[minecraft:custom_data={ajjgui:{widget:"switch",items:[{id:"minecraft:gray_dye",count:1,components:{"minecraft:item_name":{text:"State 0"}}},{id:"minecraft:lime_dye",count:1,components:{"minecraft:item_name":{text:"State 1"}}},{id:"minecraft:purple_dye",count:1,components:{"minecraft:item_name":{text:"State 2"}}}]}},minecraft:item_name={text:"State 0"}]
     ```
 
-3. A *switch* beginning with a default state, "Default", that continues by changing between states "State 0" and "State 1", starting with "State 1":
+3. A *switch* beginning with "Default State", followed by "State 1", then repeating "State 0" and "State 1":
 
     ```
-    /give @p minecraft:magenta_dye[minecraft:custom_data={ajjgui:{widget:"switch",items:[{id:"minecraft:gray_dye",count:1,components:{"minecraft:item_name":{text:"State 0"}}},{id:"minecraft:lime_dye",count:1,components:{"minecraft:item_name":{text:"State 1"}}}]}},minecraft:item_name={text:"Default"}]
+    /give @p minecraft:magenta_dye[minecraft:custom_data={ajjgui:{widget:"switch",items:[{id:"minecraft:gray_dye",count:1,components:{"minecraft:item_name":{text:"State 0"}}},{id:"minecraft:lime_dye",count:1,components:{"minecraft:item_name":{text:"State 1"}}}]}},minecraft:item_name={text:"Default State"}]
     ```
 
-4. A *switch* changing between states "State 0" and "State 1", starting with "State 1". The default item is the same as the first item in ``ajjgui.items`` (now rearranged). The value of ``ajjgui.state`` is set to ``1`` to match the state:
+4. A *switch* beginning with "State 1", followed by "State 0", then repeating "State 1" and "State 0". The default item matches the first item in ``ajjgui.items`` (now rearranged). The value of ``ajjgui.state`` is set to ``1``:
 
     ```
     /give @p minecraft:lime_dye[minecraft:custom_data={ajjgui:{widget:"switch",items:[{id:"minecraft:lime_dye",count:1,components:{"minecraft:item_name":{text:"State 1"}}},{id:"minecraft:gray_dye",count:1,components:{"minecraft:item_name":{text:"State 0"}}}],state:1}},minecraft:item_name={text:"State 1"}]
@@ -274,19 +274,19 @@ The *radio button* is a widget that changes between a disabled state item and an
 
 #### Examples
 
-1. A *radio button* on group 0 changing between a "Disabled" and an "Enabled" state, starting with "Disabled":
+1. A *radio button* on group 0 beginning with "Disabled", followed by "Enabled", then repeating "Disabled" and "Enabled":
 
     ```
     /give @p minecraft:gray_dye[minecraft:custom_data={ajjgui:{widget:"radiobutton",disabled:{id:"minecraft:gray_dye",count:1,components:{"minecraft:item_name":{text:"Disabled"}}},enabled:{id:"minecraft:lime_dye",count:1,components:{"minecraft:item_name":{text:"Enabled"}}},group:0b}},minecraft:item_name={text:"Disabled"}]
     ```
 
-2. A *radio button* on group 0 beginning with a default state, "Default", that continues by changing between a "Disabled" and an "Enabled" state, starting with "Enabled":
+2. A *radio button* on group 0 beginning with "Default State", followed by "Enabled", then repeating "Disabled" and "Enabled":
 
     ```
-    /give @p minecraft:magenta_dye[minecraft:custom_data={ajjgui:{widget:"radiobutton",disabled:{id:"minecraft:gray_dye",count:1,components:{"minecraft:item_name":{text:"Disabled"}}},enabled:{id:"minecraft:lime_dye",count:1,components:{"minecraft:item_name":{text:"Enabled"}}},group:0b}},minecraft:item_name={text:"Default"}]
+    /give @p minecraft:magenta_dye[minecraft:custom_data={ajjgui:{widget:"radiobutton",disabled:{id:"minecraft:gray_dye",count:1,components:{"minecraft:item_name":{text:"Disabled"}}},enabled:{id:"minecraft:lime_dye",count:1,components:{"minecraft:item_name":{text:"Enabled"}}},group:0b}},minecraft:item_name={text:"Default State"}]
     ```
 
-3. A *radio button* on group 0 changing between a "Disabled" and an "Enabled" state, starting with "Enabled". The value of ``ajjgui.state`` is set to ``1`` to match the state:
+3. A *radio button* on group 0 beginning with "Enabled", followed by "Disabled", then repeating "Enabled" and "Disabled". The value of ``ajjgui.state`` is set to ``1``:
 
     ```
     /give @p minecraft:lime_dye[minecraft:custom_data={ajjgui:{widget:"radiobutton",disabled:{id:"minecraft:gray_dye",count:1,components:{"minecraft:item_name":{text:"Disabled"}}},enabled:{id:"minecraft:lime_dye",count:1,components:{"minecraft:item_name":{text:"Enabled"}}},group:0b,state:1}},minecraft:item_name={text:"Enabled"}]
@@ -363,19 +363,19 @@ The *item slot* is a widget that stores items inserted by the player in a given 
 
 #### Examples
 
-1. An empty *item slot* with a default placeholder item identical to the one specified in ``ajjgui.placeholder``:
+1. An empty *item slot* with a default placeholder item matching the one specified in ``ajjgui.placeholder``:
 
     ```
     /give @p minecraft:gray_stained_glass_pane[minecraft:custom_data={ajjgui:{widget:"itemslot",placeholder:{id:"minecraft:gray_stained_glass_pane",count:1,components:{"minecraft:item_name":{text:"Empty"}}}}},minecraft:item_name={text:"Empty"}]
     ```
 
-2. An empty *item slot* with a default placeholder item different from the one specified in ``ajjgui.placeholder``:
+2. An empty *item slot* with a default placeholder item not matching the one specified in ``ajjgui.placeholder``:
 
     ```
     /give @p minecraft:white_stained_glass_pane[minecraft:custom_data={ajjgui:{widget:"itemslot",placeholder:{id:"minecraft:gray_stained_glass_pane",count:1,components:{"minecraft:item_name":{text:"Empty"}}}}},minecraft:item_name={text:"Default"}]
     ```
 
-3. An *item slot* with an item in it by default. The value of ``ajjgui.state`` is set to ``1`` as the slot is occupied:
+3. An *item slot* with an item in it by default. The value of ``ajjgui.state`` is set to ``1``:
 
     ```
     /give @p minecraft:diamond[minecraft:custom_data={ajjgui:{widget:"itemslot",placeholder:{id:"minecraft:gray_stained_glass_pane",count:1,components:{"minecraft:item_name":{text:"Empty"}}},state:1}}]
