@@ -61,10 +61,10 @@ Every item in a GUI corresponds to an interactive element (e.g., a button). Ther
 * [Button](#button)
 * [Counter](#counter)
 * [Switch](#switch)
-* [Radiobutton](#radiobutton)
-* [Itembin](#itembin)
-* [Itemslot](#itemslot)
-* [Scrollbutton](#scrollbutton)
+* [Radio Button](#radio-button)
+* [Item Bin](#item-bin)
+* [Item Slot](#item-slot)
+* [Scroll Button](#scroll-button)
 
 An in-game tutorial on how to create a GUI is available via ``/function ajjgui:__tutorial``. The tutorial provides the player with premade demo widgets to experiment with. Multiple examples are given, both here and in-game, to improve understanding of their custom SNBT. The following section explains all the different types of widgets available and how they can be customized. Once obtained, these items can be placed inside shulker boxes, with each shulker box corresponding to a different GUI page. The shulker boxes can be arranged based on their page number and compiled to build a functional GUI in-game. This manual can be accessed with ``/function ajjgui:__manual``.
 
@@ -248,9 +248,9 @@ where N is the number of states.
   <i>Widget shown in Example 1.</i>
 </p>
 
-### Radiobutton
+### Radio Button
 
-The *radiobutton* is a widget that changes between a disabled and an enabled state item when clicked. It comes in groups in which only one widget can be enabled at a time, with the rest being disabled. Each item is specified in the ``ajjgui.disabled`` and ``ajjgui.enabled`` SNBT. The default item is the one initially used upon creation of the widget. Once a *radiobutton* is clicked, it changes to the item corresponding to its enabled state, and all the other *radiobutton* widgets with the same group ID change to their disabled state. The group ID of a *radiobutton* is stored in the ``ajjgui.group`` SNBT. The current state of a *radiobutton* is stored in the ``ajjgui.state`` SNBT.
+The *radio button* is a widget that changes between a disabled and an enabled state item when clicked. It comes in groups in which only one widget can be enabled at a time, with the rest being disabled. Each item is specified in the ``ajjgui.disabled`` and ``ajjgui.enabled`` SNBT. The default item is the one initially used upon creation of the widget. Once a *radio button* is clicked, it changes to the item corresponding to its enabled state, and all the other *radio button* widgets with the same group ID change to their disabled state. The group ID of a *radio button* is stored in the ``ajjgui.group`` SNBT. The current state of a *radio button* is stored in the ``ajjgui.state`` SNBT.
 
 | Item SNBT           | Default                      | Type           |
 |:--------------------|:-----------------------------|:---------------|
@@ -274,19 +274,19 @@ The *radiobutton* is a widget that changes between a disabled and an enabled sta
 
 #### Examples
 
-1. A *radiobutton* on group 0 changing between a "Disabled" and an "Enabled" state, starting with "Disabled":
+1. A *radio button* on group 0 changing between a "Disabled" and an "Enabled" state, starting with "Disabled":
 
     ```
     /give @p minecraft:gray_dye[minecraft:custom_data={ajjgui:{widget:"radiobutton",disabled:{id:"minecraft:gray_dye",count:1,components:{"minecraft:item_name":{text:"Disabled"}}},enabled:{id:"minecraft:lime_dye",count:1,components:{"minecraft:item_name":{text:"Enabled"}}},group:0b}},minecraft:item_name={text:"Disabled"}]
     ```
 
-2. A *radiobutton* on group 0 beginning with a default state, "Default", that continues by changing between a "Disabled" and an "Enabled" state, starting with "Enabled":
+2. A *radio button* on group 0 beginning with a default state, "Default", that continues by changing between a "Disabled" and an "Enabled" state, starting with "Enabled":
 
     ```
     /give @p minecraft:magenta_dye[minecraft:custom_data={ajjgui:{widget:"radiobutton",disabled:{id:"minecraft:gray_dye",count:1,components:{"minecraft:item_name":{text:"Disabled"}}},enabled:{id:"minecraft:lime_dye",count:1,components:{"minecraft:item_name":{text:"Enabled"}}},group:0b}},minecraft:item_name={text:"Default"}]
     ```
 
-3. A *radiobutton* on group 0 changing between a "Disabled" and an "Enabled" state, starting with "Enabled". The value of ``ajjgui.state`` is set to ``1`` to match the state:
+3. A *radio button* on group 0 changing between a "Disabled" and an "Enabled" state, starting with "Enabled". The value of ``ajjgui.state`` is set to ``1`` to match the state:
 
     ```
     /give @p minecraft:lime_dye[minecraft:custom_data={ajjgui:{widget:"radiobutton",disabled:{id:"minecraft:gray_dye",count:1,components:{"minecraft:item_name":{text:"Disabled"}}},enabled:{id:"minecraft:lime_dye",count:1,components:{"minecraft:item_name":{text:"Enabled"}}},group:0b,state:1}},minecraft:item_name={text:"Enabled"}]
@@ -300,9 +300,9 @@ The *radiobutton* is a widget that changes between a disabled and an enabled sta
   <i>Widget shown in Example 1.</i>
 </p>
 
-### Itembin
+### Item Bin
 
-The *itembin* is a widget that clears all items inserted by the player in a particular slot in the GUI.
+The *item bin* is a widget that clears all items inserted by the player in a particular slot in the GUI.
 
 | Item SNBT           | Default                  | Type           |
 |:--------------------|:-------------------------|:---------------|
@@ -322,7 +322,7 @@ The *itembin* is a widget that clears all items inserted by the player in a part
 
 #### Example
 
-An *itembin*:
+An *item bin*:
 
 ```
 /give @p minecraft:bucket[minecraft:custom_data={ajjgui:{widget:"itembin"}},minecraft:item_name={text:"Item Bin"}]
@@ -337,11 +337,11 @@ An *itembin*:
 </p>
 
 > [!IMPORTANT]
-> The *itembin* has a built-in cooldown of 0.4s.
+> The *item bin* has a built-in cooldown of 0.4s.
 
-### Itemslot
+### Item Slot
 
-The *itemslot* is a widget that stores items inserted by the player in a particular slot in the GUI. Once one or more stacked items are inserted, items already occupying the slot (if any) are replaced and returned to the player's inventory. When the *itemslot* is empty, a placeholder item occupies the slot. This is stored in the ``ajjgui.placeholder`` SNBT. Whether an *itemslot* has an item in it is determined by the ``ajjgui.state`` SNBT.
+The *item slot* is a widget that stores items inserted by the player in a particular slot in the GUI. Once one or more stacked items are inserted, items already occupying the slot (if any) are replaced and returned to the player's inventory. When the *item slot* is empty, a placeholder item occupies the slot. This is stored in the ``ajjgui.placeholder`` SNBT. Whether an *item slot* has an item in it is determined by the ``ajjgui.state`` SNBT.
 
 | Item SNBT              | Default                   | Type           |
 |:-----------------------|:--------------------------|:---------------|
@@ -363,19 +363,19 @@ The *itemslot* is a widget that stores items inserted by the player in a particu
 
 #### Examples
 
-1. An empty *itemslot* with a default placeholder item identical to the one specified in ``ajjgui.placeholder``:
+1. An empty *item slot* with a default placeholder item identical to the one specified in ``ajjgui.placeholder``:
 
     ```
     /give @p minecraft:gray_stained_glass_pane[minecraft:custom_data={ajjgui:{widget:"itemslot",placeholder:{id:"minecraft:gray_stained_glass_pane",count:1,components:{"minecraft:item_name":{text:"Empty"}}}}},minecraft:item_name={text:"Empty"}]
     ```
 
-2. An empty *itemslot* with a default placeholder item different from the one specified in ``ajjgui.placeholder``:
+2. An empty *item slot* with a default placeholder item different from the one specified in ``ajjgui.placeholder``:
 
     ```
     /give @p minecraft:white_stained_glass_pane[minecraft:custom_data={ajjgui:{widget:"itemslot",placeholder:{id:"minecraft:gray_stained_glass_pane",count:1,components:{"minecraft:item_name":{text:"Empty"}}}}},minecraft:item_name={text:"Default"}]
     ```
 
-3. An *itemslot* with an item in it by default. The value of ``ajjgui.state`` is set to ``1`` as the slot is occupied:
+3. An *item slot* with an item in it by default. The value of ``ajjgui.state`` is set to ``1`` as the slot is occupied:
 
     ```
     /give @p minecraft:diamond[minecraft:custom_data={ajjgui:{widget:"itemslot",placeholder:{id:"minecraft:gray_stained_glass_pane",count:1,components:{"minecraft:item_name":{text:"Empty"}}},state:1}}]
@@ -390,11 +390,11 @@ The *itemslot* is a widget that stores items inserted by the player in a particu
 </p>
 
 > [!IMPORTANT]
-> The *itemslot* has a built-in cooldown of 0.4s.
+> The *item slot* has a built-in cooldown of 0.4s.
 
-### Scrollbutton
+### Scroll Button
 
-The *scrollbutton* is a widget that cycles one or more lists of *static* widgets (see note) across respective GUI slot lists when clicked. This allows for additional space in the GUI. Each widget list is specified in the ``ajjgui.widgets`` SNBT. The slot list associated with each widget list is specified in the ``ajjgui.slots`` SNBT. The *scrollbutton* also contains the entire functionality of the *switch*, including the ``ajjgui.items`` and ``ajjgui.state`` SNBT.
+The *scroll button* is a widget that cycles one or more lists of *static* widgets (see note) across respective GUI slot lists when clicked. This allows for additional space in the GUI. Each widget list is specified in the ``ajjgui.widgets`` SNBT. The slot list associated with each widget list is specified in the ``ajjgui.slots`` SNBT. The *scroll button* also contains the entire functionality of the *switch*, including the ``ajjgui.items`` and ``ajjgui.state`` SNBT.
 
 | Item SNBT           | Default                       | Type               |
 |:--------------------|:------------------------------|:-------------------|
@@ -420,7 +420,7 @@ where L_x and M_y are the numbers of widgets and slots in each widget list and s
 
 #### Example
 
-A *scrollbutton* cycling 6 buttons across GUI slots 11, 12, 13, and 14. Each button leads to a different page when clicked. There is a single widget list of length 6 and a single slot list of length 4:
+A *scroll button* cycling 6 buttons across GUI slots 11, 12, 13, and 14. Each button leads to a different page when clicked. There is a single widget list of length 6 and a single slot list of length 4:
 
 ```
 /give @p minecraft:spectral_arrow[minecraft:custom_data={ajjgui:{widget:"scrollbutton",widgets:[[{id:"minecraft:paper",count:1,components:{"minecraft:custom_data":{ajjgui:{widget:"button",page:0b}},"minecraft:item_name":{text:"Select"}}},{id:"minecraft:paper",count:2,components:{"minecraft:custom_data":{ajjgui:{widget:"button",page:1b}},"minecraft:item_name":{text:"Select"}}},{id:"minecraft:paper",count:3,components:{"minecraft:custom_data":{ajjgui:{widget:"button",page:2b}},"minecraft:item_name":{text:"Select"}}},{id:"minecraft:paper",count:4,components:{"minecraft:custom_data":{ajjgui:{widget:"button",page:3b}},"minecraft:item_name":{text:"Select"}}},{id:"minecraft:paper",count:5,components:{"minecraft:custom_data":{ajjgui:{widget:"button",page:4b}},"minecraft:item_name":{text:"Select"}}},{id:"minecraft:paper",count:6,components:{"minecraft:custom_data":{ajjgui:{widget:"button",page:5b}},"minecraft:item_name":{text:"Select"}}}]],slots:[[11b,12b,13b,14b]]}},minecraft:item_name={text:"Next"}]
@@ -435,7 +435,7 @@ A *scrollbutton* cycling 6 buttons across GUI slots 11, 12, 13, and 14. Each but
 </p>
 
 > [!IMPORTANT]
-> The *scrollbutton* only supports the *placeholder*, *button*, and *itembin* widgets.
+> The *scroll button* only supports the *placeholder*, *button*, and *item bin* widgets.
 
 ## Changing GUI Pages
 
@@ -469,7 +469,7 @@ Each of the widgets discussed previously, excluding the *placeholder*, can be ma
 
 ## Fixed GUI Widgets
 
-Each of the widgets discussed previously can be made to remain visible when the GUI page is changed. This is done by setting the ``ajjgui.fixed`` SNBT to ``1b``. If a *scrollbutton* is made fixed, its widgets also obtain this property.
+Each of the widgets discussed previously can be made to remain visible when the GUI page is changed. This is done by setting the ``ajjgui.fixed`` SNBT to ``1b``. If a *scroll button* is made fixed, its widgets also obtain this property.
 
 #### Example
 
@@ -505,12 +505,12 @@ A *button* exiting the GUI:
 | ``@s ajjgui.slot``  | Widget slot       | Int  |
 | ``@s ajjgui.state`` | Widget state      | Int  |
 
-| Data Storage SNBT      | Description                           | Type          |
-|:-----------------------|:--------------------------------------|:--------------|
-| ``ajjgui:data in``     | *Itembin* or *itemslot* item inserted | Compound      |
-| ``ajjgui:data out``    | *Itemslot* item removed               | Compound      |
-| ``ajjgui:data page``   | Page                                  | Compound List |
-| ``ajjgui:data widget`` | Widget                                | Compound      |
+| Data Storage SNBT      | Description                             | Type          |
+|:-----------------------|:----------------------------------------|:--------------|
+| ``ajjgui:data in``     | *Item bin* or *item slot* item inserted | Compound      |
+| ``ajjgui:data out``    | *Item slot* item removed                | Compound      |
+| ``ajjgui:data page``   | Page                                    | Compound List |
+| ``ajjgui:data widget`` | Widget                                  | Compound      |
 
 ### Modifiable Data
 
@@ -568,13 +568,13 @@ Each of the widgets discussed previously, excluding the *placeholder*, can be ma
     /give @p minecraft:gray_dye[minecraft:custom_data={ajjgui:{widget:"switch",items:[{id:"minecraft:gray_dye",count:1,components:{"minecraft:item_name":{text:"State 0"}}},{id:"minecraft:lime_dye",count:1,components:{"minecraft:item_name":{text:"State 1"}}}],lock:"name.tag"}},minecraft:item_name={text:"State 0"}]
     ```
 
-3. An *itembin* that works only if clicked by a player with the ``name.tag`` scoreboard tag:
+3. An *item bin* that works only if clicked by a player with the ``name.tag`` scoreboard tag:
 
     ```
     /give @p minecraft:bucket[minecraft:custom_data={ajjgui:{widget:"itembin",lock:"name.tag"}},minecraft:item_name={text:"Item Bin"}]
     ```
 
-4. An *itemslot* that only works if clicked by a player with the ``name.tag`` scoreboard tag:
+4. An *item slot* that only works if clicked by a player with the ``name.tag`` scoreboard tag:
 
     ```
     /give @p minecraft:gray_stained_glass_pane[minecraft:custom_data={ajjgui:{widget:"itemslot",placeholder:{id:"minecraft:gray_stained_glass_pane",count:1,components:{"minecraft:item_name":{text:"Empty"}}},lock:"name.tag"}},minecraft:item_name={text:"Empty"}]
