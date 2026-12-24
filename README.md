@@ -66,7 +66,7 @@ Every item in a GUI corresponds to an interactive element (e.g., a button). Ther
 * [Itemslot](#itemslot)
 * [Scrollbutton](#scrollbutton)
 
-An in-game tutorial on how to create a GUI is available via ``/function ajjgui:__tutorial``. The tutorial provides the player with premade demo widgets to experiment with. Multiple examples are given, both here and in-game, to help provide a better understanding of their custom SNBT. The following section explains all the different types of widgets available and how they can be customized. Once obtained, these items can be placed inside shulker boxes, with each shulker box corresponding to a different GUI page. The shulker boxes can be arranged based on their page number and compiled to build a functional GUI in-game. This manual can be accessed with ``/function ajjgui:__manual``.
+An in-game tutorial on how to create a GUI is available via ``/function ajjgui:__tutorial``. The tutorial provides the player with premade demo widgets to experiment with. Multiple examples are given, both here and in-game, to improve understanding of their custom SNBT. The following section explains all the different types of widgets available and how they can be customized. Once obtained, these items can be placed inside shulker boxes, with each shulker box corresponding to a different GUI page. The shulker boxes can be arranged based on their page number and compiled to build a functional GUI in-game. This manual can be accessed with ``/function ajjgui:__manual``.
 
 ## List of GUI Widgets
 
@@ -439,7 +439,7 @@ A *scrollbutton* cycling 6 buttons across GUI slots 11, 12, 13, and 14. Each but
 
 ## Changing GUI Pages
 
-Each of the widgets discussed previously, excluding the *placeholder*, can be made to change the GUI page when clicked. This is done by specifying a page number in the ``ajjgui.page`` SNBT. By default, this value is the index of the shulker box in the chest previously used to compile the GUI, where a value of ``0b`` corresponds to the first page. If it is equal to the number of pages, the count resets back to the first page, and negative values may also be used to access pages from the end. The ``ajjgui.relative`` SNBT can be set to ``1b`` in order for the value of ``ajjgui.page`` to instead increment the page number.
+Each of the widgets discussed previously, excluding the *placeholder*, can be made to change the GUI page when clicked. This is done by specifying a page number in the ``ajjgui.page`` SNBT. By default, this value is the index of the shulker box in the chest previously used to compile the GUI, where a value of ``0b`` corresponds to the first page. If it is equal to the number of pages, the count resets to the first page, and negative values may also be used to access pages from the end. The ``ajjgui.relative`` SNBT can be set to ``1b`` so that the value of ``ajjgui.page`` instead increments the page number.
 
 #### Examples
 
@@ -469,7 +469,7 @@ Each of the widgets discussed previously, excluding the *placeholder*, can be ma
 
 ## Fixed GUI Widgets
 
-Each of the widgets discussed previously can be made to stay on display when the GUI page is changed. This is done by setting the ``ajjgui.fixed`` SNBT to ``1b``. If a *scrollbutton* is made fixed, its widgets also obtain this property.
+Each of the widgets discussed previously can be made to remain visible when the GUI page is changed. This is done by setting the ``ajjgui.fixed`` SNBT to ``1b``. If a *scrollbutton* is made fixed, its widgets also obtain this property.
 
 #### Example
 
@@ -523,11 +523,11 @@ A *button* exiting the GUI:
 | ``@e[tag=ajjgui.gui_active,limit=1] data.custom_name`` | GUI container name | String, Compound, or Compound List |
 | ``@e[tag=ajjgui.gui_active,limit=1] data.gui``         | GUI page list      | Compound List                      |
 
-| Data Storage SNBT      | Description                          | Type                               |
-|:-----------------------|:-------------------------------------|:-----------------------------------|
-| ``ajjgui:data prompt`` | Actionbar prompt for all ported GUIs | String, Compound, or Compound List |
+| Data Storage SNBT      | Description                          | Type                                |
+|:-----------------------|:-------------------------------------|:------------------------------------|
+| ``ajjgui:data prompt`` | Action bar prompt for all ported GUIs | String, Compound, or Compound List |
 
-Each of the widgets discussed previously, excluding the *placeholder*, can be made to run commands or functions when clicked. This is done by specifying a command in the ``ajjgui.command`` SNBT. This command is executed by the player interacting with the widget. Within the command's execution, it is possible to access data exported from the GUI interaction (e.g., whether a *switch* is toggled on) and use it to make decisions.
+Each of the widgets discussed previously, excluding the *placeholder*, can be made to run commands or functions when clicked. This is done by specifying a command in the ``ajjgui.command`` SNBT. This command is executed by the player interacting with the widget. While the command is running, it is possible to access data exported from the GUI interaction (e.g., whether a *switch* is toggled on) and use it to make decisions.
 
 #### Examples
 
@@ -598,7 +598,7 @@ Compiled GUIs can create copies for specific players. ``/function ajjgui:__port 
     /function ajjgui:_openself {id:"settings"}
     ```
 
-2. By specifying a UUID, offline players can be targeted, and a player can be allowed to open someone else's GUI. For example, the UUID of player "Ajj" is ``[I; -1547620582, -1960489320, -1638997249, 1765947055]``. The following command can be used to port the nearest GUI to Ajj. A single underscore is used to hide command feedback:
+2. By specifying a UUID, offline players can be targeted, and a player can open someone else's GUI. For example, the UUID of player "Ajj" is ``[I; -1547620582, -1960489320, -1638997249, 1765947055]``. The following command can be used to port the nearest GUI to Ajj. A single underscore is used to hide command feedback:
 
     ```
     /function ajjgui:_port {player:[I;-1547620582,-1960489320,-1638997249,1765947055],id:"settings"}
@@ -611,7 +611,7 @@ Compiled GUIs can create copies for specific players. ``/function ajjgui:__port 
     ```
 
 > [!NOTE]
-> There is a persistent actionbar prompt instructing the user to open their inventory to view the chest boat menu and dismount to cancel. This can be modified or removed using the ``ajjgui:data prompt`` SNBT.
+> There is a persistent action bar prompt instructing the user to open their inventory to view the chest boat menu and dismount to cancel. This can be modified or removed using the ``ajjgui:data prompt`` SNBT.
 
 > [!IMPORTANT]
 > These chest boats have an interaction entity surrounding their hitbox and preventing other players from accessing them. If other players come close enough to bypass this, the chest boat is removed (and the user needs to reopen the GUI). These measures are essential in ensuring that GUIs can only be accessed by their specified player.
@@ -634,7 +634,7 @@ There is a marker entity with the scoreboard tag ``"ajjgui.gui_origin"`` for blo
     /function ajjgui:_reload
     ```
 
-2. A command setting the nearest block entity GUI's first page's first slot item's id to stone:
+2. A command setting the nearest block entity GUI's first page's first slot item's ID to stone:
 
     ```
     /data modify entity @n[type=minecraft:marker,tag=ajjgui.gui_origin] data.gui[0][{Slot:0b}].id set value "minecraft:stone"
@@ -646,7 +646,7 @@ There is a marker entity with the scoreboard tag ``"ajjgui.gui_origin"`` for blo
     /function ajjgui:_reload
     ```
 
-3. A button running a command setting its GUI's first page's first slot item's id to stone:
+3. A button running a command setting its GUI's first page's first slot item's ID to stone:
 
     ```
     /give @p minecraft:pink_dye[minecraft:custom_data={ajjgui:{widget:"button",command:'data modify entity @e[type=minecraft:marker,tag=ajjgui.gui_active,limit=1] data.gui[0][{Slot:0b}].id set value "minecraft:stone"'}},minecraft:item_name={text:"Command Button"}]
@@ -658,13 +658,13 @@ There is a marker entity with the scoreboard tag ``"ajjgui.gui_origin"`` for blo
 > If a GUI is not reloaded as specified above, the datapack assumes that a player is interacting indefinitely with it, causing other active GUIs to malfunction.
 
 > [!IMPORTANT]
-> The GUI compiler adds the ``ajjgui.meta`` SNBT to each widget. This must not be changed when modifying SNBT post-compilation.
+> The GUI compiler adds the ``ajjgui.meta`` SNBT to each widget. This must not be changed when modifying SNBT after compilation.
 
 > [!IMPORTANT]
 > This section explains how widgets can be modified after compilation, when required SNBT have already been initialized with default values. Creating widget SNBT from scratch or changing the ``ajjgui.widget`` SNBT is therefore not recommended.
 
 > [!IMPORTANT]
-> Widgets with the ``ajjgui.fixed`` SNBT set to ``1b`` are passed on to a new page only when it is loaded by clicking on a widget that has the ``ajjgui.page`` SNBT. Changing a page post-compilation therefore does not properly handle fixed widgets.
+> Widgets with the ``ajjgui.fixed`` SNBT set to ``1b`` are retained in a new page only when it is loaded by clicking on a widget that has the ``ajjgui.page`` SNBT. Changing a page post-compilation therefore does not properly handle fixed widgets.
 
 ## License
 
