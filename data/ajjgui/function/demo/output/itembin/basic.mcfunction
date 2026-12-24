@@ -1,4 +1,4 @@
-tellraw @a [{text:""},{selector:"@s"},{text:" used itembin"}]
+tellraw @a [{text:""},{selector:"@s"},{text:" used item bin"}]
 
 tellraw @a [{text:"Input Item: "},{storage:"ajjgui:data",nbt:"in.id",interpret:true,color:"gray"}]
 
