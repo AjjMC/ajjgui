@@ -66,7 +66,7 @@ Every item in a GUI corresponds to an interactive element (e.g., a button). Ther
 * [Item Slot](#item-slot)
 * [Scroll Button](#scroll-button)
 
-An in-game tutorial on how to create a GUI is available via ``/function ajjgui:__tutorial``. The tutorial provides the player with premade demo widgets to experiment with. The following section explains all the different types of widgets available and how they can be customized. Once obtained, these items can be placed inside shulker boxes, with each shulker box corresponding to a different GUI page. The shulker boxes can be arranged based on their page number and compiled to build a functional GUI in-game. This manual can be accessed with ``/function ajjgui:__manual``.
+An in-game tutorial on how to create a GUI is available via ``/function ajjgui:__tutorial``. The tutorial provides the player with premade demo widgets to experiment with. The following section explains the different types of widgets and how they can be customized. Once obtained, these items can be placed inside shulker boxes, with each shulker box corresponding to a different GUI page. The shulker boxes can be arranged based on their page number and compiled to build a functional GUI in-game. This manual can be accessed with ``/function ajjgui:__manual``.
 
 ## List of GUI Widgets
 
@@ -274,19 +274,19 @@ The *radio button* is a widget that changes between a disabled state item and an
 
 #### Examples
 
-1. A *radio button* on group 0 beginning with "Disabled", followed by "Enabled", then repeating "Disabled" and "Enabled":
+1. A *radio button* in group 0 beginning with "Disabled", followed by "Enabled", then repeating "Disabled" and "Enabled":
 
     ```
     /give @p minecraft:gray_dye[minecraft:custom_data={ajjgui:{widget:"radiobutton",disabled:{id:"minecraft:gray_dye",count:1,components:{"minecraft:item_name":{text:"Disabled"}}},enabled:{id:"minecraft:lime_dye",count:1,components:{"minecraft:item_name":{text:"Enabled"}}},group:0b}},minecraft:item_name={text:"Disabled"}]
     ```
 
-2. A *radio button* on group 0 beginning with "Default State", followed by "Enabled", then repeating "Disabled" and "Enabled":
+2. A *radio button* in group 0 beginning with "Default State", followed by "Enabled", then repeating "Disabled" and "Enabled":
 
     ```
     /give @p minecraft:magenta_dye[minecraft:custom_data={ajjgui:{widget:"radiobutton",disabled:{id:"minecraft:gray_dye",count:1,components:{"minecraft:item_name":{text:"Disabled"}}},enabled:{id:"minecraft:lime_dye",count:1,components:{"minecraft:item_name":{text:"Enabled"}}},group:0b}},minecraft:item_name={text:"Default State"}]
     ```
 
-3. A *radio button* on group 0 beginning with "Enabled", followed by "Disabled", then repeating "Enabled" and "Disabled". The value of ``ajjgui.state`` is set to ``1``:
+3. A *radio button* in group 0 beginning with "Enabled", followed by "Disabled", then repeating "Enabled" and "Disabled". The value of ``ajjgui.state`` is set to ``1``:
 
     ```
     /give @p minecraft:lime_dye[minecraft:custom_data={ajjgui:{widget:"radiobutton",disabled:{id:"minecraft:gray_dye",count:1,components:{"minecraft:item_name":{text:"Disabled"}}},enabled:{id:"minecraft:lime_dye",count:1,components:{"minecraft:item_name":{text:"Enabled"}}},group:0b,state:1}},minecraft:item_name={text:"Enabled"}]
@@ -337,7 +337,7 @@ An *item bin*:
 </p>
 
 > [!IMPORTANT]
-> The *item bin* has a built-in cooldown of 0.4s.
+> The *item bin* has a built-in cooldown of 0.4 seconds.
 
 ### Item Slot
 
@@ -390,11 +390,11 @@ The *item slot* is a widget that stores items inserted by the player in a given 
 </p>
 
 > [!IMPORTANT]
-> The *item slot* has a built-in cooldown of 0.4s.
+> The *item slot* has a built-in cooldown of 0.4 seconds.
 
 ### Scroll Button
 
-The *scroll button* is a widget that cycles one or more lists of *static* widgets (see note) into their corresponding GUI slot lists when clicked. Each widget list is specified in the ``ajjgui.widgets`` SNBT. The slot list associated with each widget list is specified in the ``ajjgui.slots`` SNBT. The *scroll button* also contains the entire functionality of the *switch*, including the ``ajjgui.items`` and ``ajjgui.state`` SNBT.
+The *scroll button* is a widget that cycles one or more lists of static widgets (see note) into their corresponding GUI slot lists when clicked. Each widget list is specified in the ``ajjgui.widgets`` SNBT. The slot list associated with each widget list is specified in the ``ajjgui.slots`` SNBT. The *scroll button* also contains the entire functionality of the *switch*, including the ``ajjgui.items`` and ``ajjgui.state`` SNBT.
 
 | Item SNBT           | Default                       | Type               |
 |:--------------------|:------------------------------|:-------------------|
@@ -439,7 +439,7 @@ A *scroll button* cycling 6 buttons across GUI slots 11, 12, 13, and 14. Each bu
 
 ## Changing GUI Pages
 
-Each of the widgets discussed previously, excluding the *placeholder*, can be made to change the GUI page when clicked. This is done by specifying a page number in the ``ajjgui.page`` SNBT. By default, this value is the index of the shulker box in the chest previously used to compile the GUI, where a value of ``0b`` corresponds to the first page. If the page number is equal to the number of pages, it wraps to the first page, and negative values may also be used to access pages from the end. The ``ajjgui.relative`` SNBT can be set to ``1b`` so that the value of ``ajjgui.page`` instead increments the page number.
+Each of the widgets discussed previously, excluding the *placeholder*, can be made to change the GUI page when clicked. This is done by specifying a page number in the ``ajjgui.page`` SNBT. By default, this value is the index of the shulker box in the chest previously used to compile the GUI, where a value of ``0b`` corresponds to the first page. If the page number matches the number of pages, it wraps to the first page, and negative values may also be used to access pages from the end. The ``ajjgui.relative`` SNBT can be set to ``1b`` so that the value of ``ajjgui.page`` instead increments the page number.
 
 #### Examples
 
@@ -616,9 +616,11 @@ Compiled GUIs can create copies for specific players. ``/function ajjgui:__port 
 > [!IMPORTANT]
 > These chest boats have an interaction entity surrounding their hitbox and preventing other players from accessing them. If other players come close enough to bypass this, the chest boat is removed (and the user needs to reopen the GUI). These measures are essential in ensuring that GUIs can only be accessed by their specified player.
 
-## Advanced: Modifying GUIs Post-Compilation
+## Advanced: Modifying GUIs After Compilation
 
-There is a marker entity with the scoreboard tag ``"ajjgui.gui_origin"`` for block entity GUIs, located at the container coordinates, and ``"ajjgui.gui_ported"`` for chest boat GUIs, riding the chest boat. GUIs used during a given tick temporarily have the ``"ajjgui.gui_active"`` scoreboard tag on their marker. This marker stores the page value in its ``ajjgui.page`` score, the container name in its ``data.custom_name`` SNBT, and the page list in its ``data.gui`` SNBT. Each element corresponds to a page and stores widgets in the same format used by containers. If the available widgets do not already support a particular functionality, the page number and widget SNBT may be modified post-compilation to achieve desired results. This is needed, for example, if one wants to modify a GUI without prior user interaction (i.e., without triggering a widget with the ``ajjgui.page`` or ``ajjgui.command`` SNBT). If the modification command is not triggered by a player interacting with a GUI (i.e., with the ``ajjgui.command`` SNBT), ``/function ajjgui:_reload`` must follow in the same tick for any changes to be reflected in the GUI.
+There is a marker entity with the scoreboard tag ``"ajjgui.gui_origin"`` for block entity GUIs, located at the container coordinates, and ``"ajjgui.gui_ported"`` for chest boat GUIs, riding the chest boat. GUIs used during a given tick temporarily have the ``"ajjgui.gui_active"`` scoreboard tag on their marker. This marker stores the page value in its ``ajjgui.page`` score, the container name in its ``data.custom_name`` SNBT, and the page list in its ``data.gui`` SNBT. Each element corresponds to a page and stores widgets in the same format used by containers.
+
+If the available widgets do not already support some functionality, the page number and widget SNBT may be modified after compilation to achieve desired results. This is needed, for example, if one wants to modify a GUI without prior user interaction (i.e., without triggering a widget with the ``ajjgui.page`` or ``ajjgui.command`` SNBT). If the modification command is not triggered by a player interacting with a GUI (i.e., with the ``ajjgui.command`` SNBT), ``/function ajjgui:_reload`` must follow in the same tick for any changes to be reflected in the GUI.
 
 #### Examples
 
@@ -661,7 +663,7 @@ There is a marker entity with the scoreboard tag ``"ajjgui.gui_origin"`` for blo
 > The GUI compiler adds the ``ajjgui.meta`` SNBT to each widget. This must not be changed when modifying SNBT after compilation.
 
 > [!IMPORTANT]
-> Widgets with the ``ajjgui.fixed`` SNBT set to ``1b`` are retained in a new page only when it is loaded by clicking on a widget that has the ``ajjgui.page`` SNBT. Changing a page post-compilation does not properly handle fixed widgets.
+> Widgets with the ``ajjgui.fixed`` SNBT set to ``1b`` are retained in a new page only when it is loaded by clicking on a widget that has the ``ajjgui.page`` SNBT. Changing a page after compilation does not properly handle fixed widgets.
 
 ## License
 
