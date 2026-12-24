@@ -21,7 +21,7 @@
 This datapack allows mapmakers to create item-based GUIs in-game. This is achieved by dragging and dropping items with custom SNBT in containers within a world, which the datapack can use to generate GUIs. It functions as a black box that treats each item as a graphical widget with predefined properties, and the user is not expected to modify any files. Two types of GUIs can be created:
 
 * **Block Entity GUIs:** Placed at a fixed position and shared by all players. These are generated upon compilation.
-* **Chest Boat GUIs:** Retrieved from a database and accessible anywhere by specified players only. These are obtained directly from the above by porting them to players.
+* **Chest Boat GUIs:** Retrieved from a database and accessible anywhere by specified players only. These are created by porting the previous ones to players.
 
 ## Installing
 
@@ -216,25 +216,25 @@ where N is the number of states.
 
 #### Examples
 
-1. A *switch* changing between a "State 0" and a "State 1" state, starting with "State 0". The default item is the same as the first item in ``ajjgui.items``:
+1. A *switch* changing between states "State 0" and "State 1", starting with "State 0". The default item is the same as the first item in ``ajjgui.items``:
 
     ```
     /give @p minecraft:gray_dye[minecraft:custom_data={ajjgui:{widget:"switch",items:[{id:"minecraft:gray_dye",count:1,components:{"minecraft:item_name":{text:"State 0"}}},{id:"minecraft:lime_dye",count:1,components:{"minecraft:item_name":{text:"State 1"}}}]}},minecraft:item_name={text:"State 0"}]
     ```
 
-2. A *switch* changing between a "State 0", a "State 1", and a "State 2" state, starting with "State 0". The default item is the same as the first item in ``ajjgui.items``:
+2. A *switch* changing between states "State 0", "State 1", and "State 2", starting with "State 0". The default item is the same as the first item in ``ajjgui.items``:
 
     ```
     /give @p minecraft:gray_dye[minecraft:custom_data={ajjgui:{widget:"switch",items:[{id:"minecraft:gray_dye",count:1,components:{"minecraft:item_name":{text:"State 0"}}},{id:"minecraft:lime_dye",count:1,components:{"minecraft:item_name":{text:"State 1"}}},{id:"minecraft:purple_dye",count:1,components:{"minecraft:item_name":{text:"State 2"}}}]}},minecraft:item_name={text:"State 0"}]
     ```
 
-3. A *switch* beginning with a default state, "Default", that continues by changing between a "State 0" and a "State 1" state, starting with "State 1":
+3. A *switch* beginning with a default state, "Default", that continues by changing between states "State 0" and "State 1", starting with "State 1":
 
     ```
     /give @p minecraft:magenta_dye[minecraft:custom_data={ajjgui:{widget:"switch",items:[{id:"minecraft:gray_dye",count:1,components:{"minecraft:item_name":{text:"State 0"}}},{id:"minecraft:lime_dye",count:1,components:{"minecraft:item_name":{text:"State 1"}}}]}},minecraft:item_name={text:"Default"}]
     ```
 
-4. A *switch* changing between a "State 0" and a "State 1" state, starting with "State 1". The default item is the same as the first item in ``ajjgui.items`` (now rearranged). The value of ``ajjgui.state`` is set to ``1`` to match the state:
+4. A *switch* changing between states "State 0" and "State 1", starting with "State 1". The default item is the same as the first item in ``ajjgui.items`` (now rearranged). The value of ``ajjgui.state`` is set to ``1`` to match the state:
 
     ```
     /give @p minecraft:lime_dye[minecraft:custom_data={ajjgui:{widget:"switch",items:[{id:"minecraft:lime_dye",count:1,components:{"minecraft:item_name":{text:"State 1"}}},{id:"minecraft:gray_dye",count:1,components:{"minecraft:item_name":{text:"State 0"}}},{id:"minecraft:purple_dye",count:1,components:{"minecraft:item_name":{text:"State 2"}}}],state:1}},minecraft:item_name={text:"State 1"}]
@@ -269,7 +269,7 @@ The *radiobutton* is a widget that changes between a disabled and an enabled sta
 #### Usage
 
 ```
-/give @p <default_item_id>[minecraft:custom_data={ajjgui:{widget:"radiobutton",off:<off_item>,on:<on_item>,<optional_ajjgui_snbt>}}]
+/give @p <default_item_id>[minecraft:custom_data={ajjgui:{widget:"radiobutton",disabled:<disabled_item>,enabled:<enabled_item>,<optional_ajjgui_snbt>}}]
 ```
 
 #### Examples
@@ -394,7 +394,7 @@ The *itemslot* is a widget that stores items inserted by the player in a particu
 
 ### Scrollbutton
 
-The *scrollbutton* is a widget that cycles one or more lists of *static* widgets (see note) across respective GUI slot lists when clicked. This allows for additional space in the GUI. Each widget list is specified in the ``ajjgui.widgets`` SNBT. Within each widget list, widgets are added in the order they appear in. The slot list associated with each widget list is specified in the ``ajjgui.slots`` SNBT. Within each slot list, slots are added in the order they are occupied by the respective widget list. The *scrollbutton* also contains the entire functionality of the *switch*, including the ``ajjgui.items`` and ``ajjgui.state`` SNBT.
+The *scrollbutton* is a widget that cycles one or more lists of *static* widgets (see note) across respective GUI slot lists when clicked. This allows for additional space in the GUI. Each widget list is specified in the ``ajjgui.widgets`` SNBT. The slot list associated with each widget list is specified in the ``ajjgui.slots`` SNBT. The *scrollbutton* also contains the entire functionality of the *switch*, including the ``ajjgui.items`` and ``ajjgui.state`` SNBT.
 
 | Item SNBT           | Default                       | Type               |
 |:--------------------|:------------------------------|:-------------------|
@@ -439,7 +439,7 @@ A *scrollbutton* cycling 6 buttons across GUI slots 11, 12, 13, and 14. Each but
 
 ## Changing GUI Pages
 
-Each of the widgets discussed previously, excluding the *placeholder*, can be made to change the GUI page when clicked. This is done by specifying a page number in the ``ajjgui.page`` SNBT. By default, this value is the index of the shulker box in the chest previously used to compile the GUI, where a value of ``0b`` corresponds to the first page. If it is equal to the number of pages, the count resets back to the first page, and negative values may also be used to access pages from the end. The ``ajjgui.relative`` SNBT can be set to ``1b`` in order for the value of ``ajjgui.page`` to increment the page number from its current value. This, hence, assumes that the current page has an index of ``0b`` and uses this as a reference instead of the first one.
+Each of the widgets discussed previously, excluding the *placeholder*, can be made to change the GUI page when clicked. This is done by specifying a page number in the ``ajjgui.page`` SNBT. By default, this value is the index of the shulker box in the chest previously used to compile the GUI, where a value of ``0b`` corresponds to the first page. If it is equal to the number of pages, the count resets back to the first page, and negative values may also be used to access pages from the end. The ``ajjgui.relative`` SNBT can be set to ``1b`` in order for the value of ``ajjgui.page`` to instead increment the page number.
 
 #### Examples
 
@@ -527,7 +527,7 @@ A *button* exiting the GUI:
 |:-----------------------|:-------------------------------------|:-----------------------------------|
 | ``ajjgui:data prompt`` | Actionbar prompt for all ported GUIs | String, Compound, or Compound List |
 
-Each of the widgets discussed previously, excluding the the *placeholder*, can be made to run commands or functions when clicked. This is done by specifying a command in the ``ajjgui.command`` SNBT. This command is executed by the player interacting with the widget. Within the command's execution, it is possible to access data exported from the GUI interaction (e.g., whether a *switch* is toggled on) and use it to make decisions.
+Each of the widgets discussed previously, excluding the *placeholder*, can be made to run commands or functions when clicked. This is done by specifying a command in the ``ajjgui.command`` SNBT. This command is executed by the player interacting with the widget. Within the command's execution, it is possible to access data exported from the GUI interaction (e.g., whether a *switch* is toggled on) and use it to make decisions.
 
 #### Examples
 
@@ -598,7 +598,7 @@ Compiled GUIs can create copies for specific players. ``/function ajjgui:__port 
     /function ajjgui:_openself {id:"settings"}
     ```
 
-2. By specifying a UUID, offline players can be targeted, and a player can be allowed to open someone else's GUI. For example, the UUID of the player "Ajj" is ``[I; -1547620582, -1960489320, -1638997249, 1765947055]``. The following command can be used to port the nearest GUI to Ajj. A single underscore is used to hide command feedback:
+2. By specifying a UUID, offline players can be targeted, and a player can be allowed to open someone else's GUI. For example, the UUID of player "Ajj" is ``[I; -1547620582, -1960489320, -1638997249, 1765947055]``. The following command can be used to port the nearest GUI to Ajj. A single underscore is used to hide command feedback:
 
     ```
     /function ajjgui:_port {player:[I;-1547620582,-1960489320,-1638997249,1765947055],id:"settings"}
