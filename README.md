@@ -130,7 +130,15 @@ The *button* is a widget that changes the GUI page, exits the GUI and/or runs a 
 
 #### Examples
 
-More information about [changing GUI pages](#changing-gui-pages), [exiting GUIs](#exiting-guis), and [running GUI commands](#running-gui-commands-and-accessing-data).
+> [!NOTE]
+> All *button* functionality is shared with other widgets.
+>
+> Examples can be found in:
+>
+> * [Changing GUI Pages](#changing-gui-pages)
+> * [Exiting GUIs](#exiting-guis)
+> * [Running GUI Commands and Accessing Data](#running-gui-commands-and-accessing-data)
+> * [Locking GUI Widgets](#locking-gui-widgets)
 
 ### Counter
 
@@ -164,19 +172,13 @@ where N is the number of states.
     /give @p minecraft:black_stained_glass_pane[minecraft:custom_data={ajjgui:{widget:"counter",values:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]}},minecraft:item_name={text:"Counter Value"}] 1
     ```
 
-2. A *counter* beginning with 1, followed by 2 through 4, then repeating 1 through 4. The default value matches the first value in ``ajjgui.values``:
-
-    ```
-    /give @p minecraft:black_stained_glass_pane[minecraft:custom_data={ajjgui:{widget:"counter",values:[1,2,3,4]}},minecraft:item_name={text:"Counter Value"}] 1
-    ```
-
-3. A *counter* beginning with 64, followed by 2 through 16, then repeating 1 through 16:
+2. A *counter* beginning with 64, followed by 2 through 16, then repeating 1 through 16:
 
     ```
     /give @p minecraft:black_stained_glass_pane[minecraft:custom_data={ajjgui:{widget:"counter",values:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]}},minecraft:item_name={text:"Counter Value"}] 64
     ```
 
-4. A *counter* beginning with 16, followed by 1 through 15, then repeating 16 through 15. The default value matches the first value in ``ajjgui.values`` (now rearranged). The value of ``ajjgui.state`` is set to ``15``:
+3. A *counter* beginning with 16, followed by 1 through 15, then repeating 16 through 15. The default value matches the first value in ``ajjgui.values`` (now rearranged). The value of ``ajjgui.state`` is set to ``15``:
 
     ```
     /give @p minecraft:black_stained_glass_pane[minecraft:custom_data={ajjgui:{widget:"counter",values:[16,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],state:15}},minecraft:item_name={text:"Counter Value"}] 16
@@ -222,19 +224,13 @@ where N is the number of states.
     /give @p minecraft:gray_dye[minecraft:custom_data={ajjgui:{widget:"switch",items:[{id:"minecraft:gray_dye",count:1,components:{"minecraft:item_name":{text:"State 0"}}},{id:"minecraft:lime_dye",count:1,components:{"minecraft:item_name":{text:"State 1"}}}]}},minecraft:item_name={text:"State 0"}]
     ```
 
-2. A *switch* beginning with "State 0", followed by "State 1" and "State 2", then repeating "State 0", "State 1", and "State 2". The default item matches the first item in ``ajjgui.items``:
-
-    ```
-    /give @p minecraft:gray_dye[minecraft:custom_data={ajjgui:{widget:"switch",items:[{id:"minecraft:gray_dye",count:1,components:{"minecraft:item_name":{text:"State 0"}}},{id:"minecraft:lime_dye",count:1,components:{"minecraft:item_name":{text:"State 1"}}},{id:"minecraft:purple_dye",count:1,components:{"minecraft:item_name":{text:"State 2"}}}]}},minecraft:item_name={text:"State 0"}]
-    ```
-
-3. A *switch* beginning with "Default State", followed by "State 1", then repeating "State 0" and "State 1":
+2. A *switch* beginning with "Default State", followed by "State 1", then repeating "State 0" and "State 1":
 
     ```
     /give @p minecraft:magenta_dye[minecraft:custom_data={ajjgui:{widget:"switch",items:[{id:"minecraft:gray_dye",count:1,components:{"minecraft:item_name":{text:"State 0"}}},{id:"minecraft:lime_dye",count:1,components:{"minecraft:item_name":{text:"State 1"}}}]}},minecraft:item_name={text:"Default State"}]
     ```
 
-4. A *switch* beginning with "State 1", followed by "State 0", then repeating "State 1" and "State 0". The default item matches the first item in ``ajjgui.items`` (now rearranged). The value of ``ajjgui.state`` is set to ``1``:
+3. A *switch* beginning with "State 1", followed by "State 0", then repeating "State 1" and "State 0". The default item matches the first item in ``ajjgui.items`` (now rearranged). The value of ``ajjgui.state`` is set to ``1``:
 
     ```
     /give @p minecraft:lime_dye[minecraft:custom_data={ajjgui:{widget:"switch",items:[{id:"minecraft:lime_dye",count:1,components:{"minecraft:item_name":{text:"State 1"}}},{id:"minecraft:gray_dye",count:1,components:{"minecraft:item_name":{text:"State 0"}}}],state:1}},minecraft:item_name={text:"State 1"}]
@@ -363,19 +359,19 @@ The *item slot* is a widget that stores items inserted by the player in a given 
 
 #### Examples
 
-1. An empty *item slot* with a default placeholder item matching the one specified in ``ajjgui.placeholder``:
+1. An empty *item slot* beginning with "Empty". The default placeholder item matches the item in ``ajjgui.placeholder``:
 
     ```
     /give @p minecraft:gray_stained_glass_pane[minecraft:custom_data={ajjgui:{widget:"itemslot",placeholder:{id:"minecraft:gray_stained_glass_pane",count:1,components:{"minecraft:item_name":{text:"Empty"}}}}},minecraft:item_name={text:"Empty"}]
     ```
 
-2. An empty *item slot* with a default placeholder item not matching the one specified in ``ajjgui.placeholder``:
+2. An empty *item slot* beginning with "Default":
 
     ```
     /give @p minecraft:white_stained_glass_pane[minecraft:custom_data={ajjgui:{widget:"itemslot",placeholder:{id:"minecraft:gray_stained_glass_pane",count:1,components:{"minecraft:item_name":{text:"Empty"}}}}},minecraft:item_name={text:"Default"}]
     ```
 
-3. An *item slot* with an item in it by default. The value of ``ajjgui.state`` is set to ``1``:
+3. An occupied *item slot* beginning with "Diamond". The value of ``ajjgui.state`` is set to ``1``:
 
     ```
     /give @p minecraft:diamond[minecraft:custom_data={ajjgui:{widget:"itemslot",placeholder:{id:"minecraft:gray_stained_glass_pane",count:1,components:{"minecraft:item_name":{text:"Empty"}}},state:1}}]
@@ -550,35 +546,17 @@ Each of the widgets discussed previously, excluding the *placeholder*, can be ma
     execute if score @s ajjgui.state matches 1 run say set switch to State 1
     ```
 
-## Locked GUI Widgets
+## Locking GUI Widgets
 
 Each of the widgets discussed previously, excluding the *placeholder*, can be made to be partially unresponsive when clicked. This is done by setting the ``ajjgui.lock`` SNBT to a scoreboard tag associated with specific players. This blocks all functionality except for exiting GUIs or running GUI commands.
 
-### Examples
+### Example
 
-1. A *button* that works only if clicked by a player with the ``name.tag`` scoreboard tag:
+A *button* setting the GUI page to the next one only if clicked by a player with the ``name.tag`` scoreboard tag:
 
-    ```
-    /give @p minecraft:arrow[minecraft:custom_data={ajjgui:{widget:"button",page:1b,relative:1b,lock:"name.tag"}},minecraft:item_name={text:"Go to Next Page"}]
-    ```
-
-2. A *switch* that works only if clicked by a player with the ``name.tag`` scoreboard tag:
-
-    ```
-    /give @p minecraft:gray_dye[minecraft:custom_data={ajjgui:{widget:"switch",items:[{id:"minecraft:gray_dye",count:1,components:{"minecraft:item_name":{text:"State 0"}}},{id:"minecraft:lime_dye",count:1,components:{"minecraft:item_name":{text:"State 1"}}}],lock:"name.tag"}},minecraft:item_name={text:"State 0"}]
-    ```
-
-3. An *item bin* that works only if clicked by a player with the ``name.tag`` scoreboard tag:
-
-    ```
-    /give @p minecraft:bucket[minecraft:custom_data={ajjgui:{widget:"itembin",lock:"name.tag"}},minecraft:item_name={text:"Item Bin"}]
-    ```
-
-4. An *item slot* that only works if clicked by a player with the ``name.tag`` scoreboard tag:
-
-    ```
-    /give @p minecraft:gray_stained_glass_pane[minecraft:custom_data={ajjgui:{widget:"itemslot",placeholder:{id:"minecraft:gray_stained_glass_pane",count:1,components:{"minecraft:item_name":{text:"Empty"}}},lock:"name.tag"}},minecraft:item_name={text:"Empty"}]
-    ```
+```
+/give @p minecraft:arrow[minecraft:custom_data={ajjgui:{widget:"button",page:1b,relative:1b,lock:"name.tag"}},minecraft:item_name={text:"Go to Next Page"}]
+```
 
 ## Porting GUIs to Players
 
