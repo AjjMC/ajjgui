@@ -66,9 +66,9 @@ Every item in the container represents a GUI element (e.g., a button). There are
 * [Item Slot](#item-slot)
 * [Scroll Button](#scroll-button)
 
-There is also a small library of demo widgets available with ``/function ajjgui:__widget/``. Once obtained, these items can be placed inside shulker boxes, with each shulker box corresponding to a GUI page. The shulker boxes can be arranged based on their page number and placed in the chest.
+There is also a small library of demo widgets available with ``/function ajjgui:__widget/``. Once obtained, these items can be placed inside shulker boxes, with each shulker box corresponding to a GUI page. The shulker boxes can be arranged based on their page number in the chest.
 
-Running ``/function ajjgui:__compile`` builds the GUI in the bottom container (block entity GUI). This GUI can be used to create instances for specified players (chest boat GUI), with [a dedicated section](#porting-guis-to-players) here.
+Running ``/function ajjgui:__compile`` while standing on the chest builds the GUI in the bottom container (block entity GUI). This GUI can be used to create instances unique to specified players (chest boat GUI), with [a dedicated section](#porting-guis-to-players) here.
 
 ## List of GUI Widgets
 
@@ -96,13 +96,13 @@ The *placeholder* is a widget that cannot be interacted with and is used to disp
 /give @p <item_id>[minecraft:custom_data={ajjgui:{widget:"placeholder",<optional_ajjgui_snbt>}}]
 ```
 
-#### Example
+#### Examples
 
-A *placeholder*:
+1. A *placeholder*:
 
-```
-/give @p minecraft:black_stained_glass_pane[minecraft:custom_data={ajjgui:{widget:"placeholder"}},minecraft:tooltip_display={hide_tooltip:1b}]
-```
+    ```
+    /give @p minecraft:black_stained_glass_pane[minecraft:custom_data={ajjgui:{widget:"placeholder"}},minecraft:tooltip_display={hide_tooltip:1b}]
+    ```
 
 > [!TIP]
 > If a GUI slot is empty, it is set to a light gray stained glass pane *placeholder* with a hidden tooltip.
@@ -318,20 +318,20 @@ The *item bin* is a widget that clears all items inserted by the player in a giv
 /give @p <item_id>[minecraft:custom_data={ajjgui:{widget:"itembin",<optional_ajjgui_snbt>}}]
 ```
 
-#### Example
+#### Examples
 
-An *item bin*:
+1. An *item bin*:
 
-```
-/give @p minecraft:bucket[minecraft:custom_data={ajjgui:{widget:"itembin"}},minecraft:item_name={text:"Item Bin"}]
-```
+    ```
+    /give @p minecraft:bucket[minecraft:custom_data={ajjgui:{widget:"itembin"}},minecraft:item_name={text:"Item Bin"}]
+    ```
 
 <p align = "center">
   <img src="repo/itembin.gif" width="350">
 </p>
 
 <p align = "center">
-  <i>Widget shown in Example.</i>
+  <i>Widget shown in Example 1.</i>
 </p>
 
 > [!IMPORTANT]
@@ -416,20 +416,20 @@ The *scroll button* is a widget that cycles one or more lists of static widgets 
 
 where L_x and M_y are the numbers of widgets and slots in each widget list and slot list respectively, and N is the number of widget list and slot list pairs.
 
-#### Example
+#### Examples
 
-A *scroll button* cycling 6 buttons across GUI slots 11, 12, 13, and 14. Each button leads to a different page when clicked. There is a single widget list of length 6 and a single slot list of length 4:
+1. A *scroll button* cycling 6 buttons across GUI slots 11, 12, 13, and 14. Each button leads to a different page when clicked. There is a single widget list of length 6 and a single slot list of length 4:
 
-```
-/give @p minecraft:spectral_arrow[minecraft:custom_data={ajjgui:{widget:"scrollbutton",widgets:[[{id:"minecraft:paper",count:1,components:{"minecraft:custom_data":{ajjgui:{widget:"button",page:0b}},"minecraft:item_name":{text:"Select"}}},{id:"minecraft:paper",count:2,components:{"minecraft:custom_data":{ajjgui:{widget:"button",page:1b}},"minecraft:item_name":{text:"Select"}}},{id:"minecraft:paper",count:3,components:{"minecraft:custom_data":{ajjgui:{widget:"button",page:2b}},"minecraft:item_name":{text:"Select"}}},{id:"minecraft:paper",count:4,components:{"minecraft:custom_data":{ajjgui:{widget:"button",page:3b}},"minecraft:item_name":{text:"Select"}}},{id:"minecraft:paper",count:5,components:{"minecraft:custom_data":{ajjgui:{widget:"button",page:4b}},"minecraft:item_name":{text:"Select"}}},{id:"minecraft:paper",count:6,components:{"minecraft:custom_data":{ajjgui:{widget:"button",page:5b}},"minecraft:item_name":{text:"Select"}}}]],slots:[[11b,12b,13b,14b]]}},minecraft:item_name={text:"Next"}]
-```
+    ```
+    /give @p minecraft:spectral_arrow[minecraft:custom_data={ajjgui:{widget:"scrollbutton",widgets:[[{id:"minecraft:paper",count:1,components:{"minecraft:custom_data":{ajjgui:{widget:"button",page:0b}},"minecraft:item_name":{text:"Select"}}},{id:"minecraft:paper",count:2,components:{"minecraft:custom_data":{ajjgui:{widget:"button",page:1b}},"minecraft:item_name":{text:"Select"}}},{id:"minecraft:paper",count:3,components:{"minecraft:custom_data":{ajjgui:{widget:"button",page:2b}},"minecraft:item_name":{text:"Select"}}},{id:"minecraft:paper",count:4,components:{"minecraft:custom_data":{ajjgui:{widget:"button",page:3b}},"minecraft:item_name":{text:"Select"}}},{id:"minecraft:paper",count:5,components:{"minecraft:custom_data":{ajjgui:{widget:"button",page:4b}},"minecraft:item_name":{text:"Select"}}},{id:"minecraft:paper",count:6,components:{"minecraft:custom_data":{ajjgui:{widget:"button",page:5b}},"minecraft:item_name":{text:"Select"}}}]],slots:[[11b,12b,13b,14b]]}},minecraft:item_name={text:"Next"}]
+    ```
 
 <p align = "center">
   <img src="repo/scrollbutton.gif" width="350">
 </p>
 
 <p align = "center">
-  <i>Widget shown in Example.</i>
+  <i>Widget shown in Example 1.</i>
 </p>
 
 > [!IMPORTANT]
@@ -469,25 +469,25 @@ Each of the widgets discussed previously, excluding the *placeholder*, can be ma
 
 Each of the widgets discussed previously can be made to remain visible when the GUI page is changed. This is done by setting the ``ajjgui.fixed`` SNBT to ``1b``. If a *scroll button* is made fixed, its widgets also obtain this property.
 
-#### Example
+#### Examples
 
-A *button* staying fixed in its slot when the GUI page is changed:
+1. A *button* staying fixed in its slot when the GUI page is changed:
 
-```
-/give @p minecraft:arrow[minecraft:custom_data={ajjgui:{widget:"button",page:1b,relative:1b,fixed:1b}},minecraft:item_name={text:"Go to Next Page"}]
-```
+    ```
+    /give @p minecraft:arrow[minecraft:custom_data={ajjgui:{widget:"button",page:1b,relative:1b,fixed:1b}},minecraft:item_name={text:"Go to Next Page"}]
+    ```
 
 ## Exiting GUIs
 
 Each of the widgets discussed previously, excluding the *placeholder*, can be made to exit the GUI when clicked. This is done by setting the ``ajjgui.exit`` SNBT to ``1b``.
 
-#### Example
+#### Examples
 
-A *button* exiting the GUI:
+1. A *button* exiting the GUI:
 
-```
-/give @p minecraft:barrier[minecraft:custom_data={ajjgui:{widget:"button",exit:1b}},minecraft:item_name={text:"Exit"},minecraft:rarity=common]
-```
+    ```
+    /give @p minecraft:barrier[minecraft:custom_data={ajjgui:{widget:"button",exit:1b}},minecraft:item_name={text:"Exit"},minecraft:rarity=common]
+    ```
 
 > [!IMPORTANT]
 > When this functionality is used in block entity GUIs, it causes the block above to be removed.
@@ -552,19 +552,19 @@ Each of the widgets discussed previously, excluding the *placeholder*, can be ma
 
 Each of the widgets discussed previously, excluding the *placeholder*, can be made to be partially unresponsive when clicked. This is done by setting the ``ajjgui.lock`` SNBT to a scoreboard tag associated with specific players. This blocks all functionality except for exiting GUIs or running GUI commands.
 
-### Example
+### Examples
 
-A *button* setting the GUI page to the next one only if clicked by a player with the ``name.tag`` scoreboard tag:
+1. A *button* setting the GUI page to the next one only if clicked by a player with the ``name.tag`` scoreboard tag:
 
-```
-/give @p minecraft:arrow[minecraft:custom_data={ajjgui:{widget:"button",page:1b,relative:1b,lock:"name.tag"}},minecraft:item_name={text:"Go to Next Page"}]
-```
+    ```
+    /give @p minecraft:arrow[minecraft:custom_data={ajjgui:{widget:"button",page:1b,relative:1b,lock:"name.tag"}},minecraft:item_name={text:"Go to Next Page"}]
+    ```
 
 ## Porting GUIs to Players
 
 Block entity GUIs can be used to create instances for specified players. ``/function ajjgui:__port {player:<player_uuid>,id:<gui_id>}`` ports the nearest GUI to a player, accessible using ``/function ajjgui:__open {player:<player_uuid>,id:<gui_id>}``. Both commands receive two macro arguments: a player UUID "player" represented as an Int array and a unique GUI ID "id" for the player's GUI. The UUID of the executing player is instead used with ``/function ajjgui:__portself {id:<gui_id>}`` and ``/function ajjgui:__openself {id:<gui_id>}``, which only require a GUI ID.
 
-#### Example
+#### Examples
 
 1. A mapmaker compiles a GUI for a settings menu at coordinates ``10`` ``10`` ``10``. Each player in the map is intended to have a separate settings menu. The following command can be used to port instances of this GUI to all online players. A single underscore is used to hide command feedback:
 
