@@ -33,7 +33,6 @@ After this datapack has been added to the "datapacks" folder of a Minecraft worl
 | ``/function ajjgui:__decompile``                               | Decompiles nearest GUI                                |
 | ``/function ajjgui:__help``                                    | Displays datapack command list                        |
 | ``/function ajjgui:__install``                                 | Installs datapack                                     |
-| ``/function ajjgui:__kit``                                     | Gives GUI design and compilation kit                  |
 | ``/function ajjgui:__license``                                 | Displays datapack license information                 |
 | ``/function ajjgui:__manual``                                  | Displays datapack manual link                         |
 | ``/function ajjgui:__open {player:<player_uuid>,id:<gui_id>}`` | Opens ported GUI                                      |
@@ -41,7 +40,6 @@ After this datapack has been added to the "datapacks" folder of a Minecraft worl
 | ``/function ajjgui:__port {player:<player_uuid>,id:<gui_id>}`` | Ports nearest GUI                                     |
 | ``/function ajjgui:__portself {id:<gui_id>}``                  | Ports nearest GUI to executing player                 |
 | ``/function ajjgui:__reload``                                  | Reloads GUIs                                          |
-| ``/function ajjgui:__tutorial``                                | Displays GUI design and compilation tutorial          |
 | ``/function ajjgui:__uninstall``                               | Uninstalls datapack                                   |
 | ``/function ajjgui:__version``                                 | Displays datapack version                             |
 | ``/function ajjgui:__widget/``                                 | Gives GUI demo widgets                                |
