@@ -13,12 +13,12 @@
 </p>
 
 <p align = "center">
-  <i>A GUI made entirely in-game in under 5 minutes.</i>
+  <i>A GUI made entirely in-game, in just minutes.</i>
 </p>
 
 ## Overview
 
-This datapack allows mapmakers to create item-based GUIs in-game. This is achieved by dragging and dropping items with custom SNBT into containers within a world, which the datapack can use to generate GUIs. It functions as a black box that treats each item as a graphical widget with predefined properties, and the user is not expected to modify any files. Two types of GUIs can be created:
+This datapack allows mapmakers to create item-based GUIs in-game by placing items with custom SNBT inside containers. Each item functions as a graphical widget with predefined properties, so creating a GUI requires no coding or datapack file modifications. The datapack supports two types of GUIs:
 
 * **Block Entity GUI:** Shared by all players.
 * **Chest Boat GUI:** Unique to specified players.
@@ -191,7 +191,7 @@ where N is the number of states.
 </p>
 
 <p align = "center">
-  <i>Widget shown in Example 1.</i>
+  <i>Illustration of Example 1.</i>
 </p>
 
 ### Switch
@@ -243,7 +243,7 @@ where N is the number of states.
 </p>
 
 <p align = "center">
-  <i>Widget shown in Example 1.</i>
+  <i>Illustration of Example 1.</i>
 </p>
 
 ### Radio Button
@@ -295,7 +295,7 @@ The *radio button* is a widget that switches between a disabled state item and a
 </p>
 
 <p align = "center">
-  <i>Widget shown in Example 1.</i>
+  <i>Illustration of Example 1.</i>
 </p>
 
 ### Item Bin
@@ -331,7 +331,7 @@ The *item bin* is a widget that clears all items inserted by the player in a giv
 </p>
 
 <p align = "center">
-  <i>Widget shown in Example 1.</i>
+  <i>Illustration of Example 1.</i>
 </p>
 
 > [!IMPORTANT]
@@ -384,7 +384,7 @@ The *item slot* is a widget that stores items inserted by the player in a given 
 </p>
 
 <p align = "center">
-  <i>Widget shown in Example 1.</i>
+  <i>Illustration of Example 1.</i>
 </p>
 
 > [!IMPORTANT]
@@ -429,7 +429,7 @@ where L_x and M_y are the numbers of widgets and slots in each widget list and s
 </p>
 
 <p align = "center">
-  <i>Widget shown in Example 1.</i>
+  <i>Illustration of Example 1.</i>
 </p>
 
 > [!IMPORTANT]
