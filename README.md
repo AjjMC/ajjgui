@@ -55,7 +55,9 @@ The datapack can be installed by running ``/function ajjgui:__install`` at any l
 
 ## Creating a GUI
 
-Every item in a GUI corresponds to an interactive element (e.g., a button). There are 8 types of GUI widgets available:
+A block entity container (e.g., a barrel) needs to be placed down, with a chest above it. This is a required step, even if the end goal is to create a chest boat GUI.
+
+Every item in the container represents a GUI element (e.g., a button). There are 8 types of GUI widgets that can be created:
 
 * [Placeholder](#placeholder)
 * [Button](#button)
@@ -66,7 +68,9 @@ Every item in a GUI corresponds to an interactive element (e.g., a button). Ther
 * [Item Slot](#item-slot)
 * [Scroll Button](#scroll-button)
 
-An in-game tutorial on how to create a GUI is available via ``/function ajjgui:__tutorial``. The tutorial provides the player with premade demo widgets to experiment with. The following section explains the different types of widgets and how they can be customized. Once obtained, these items can be placed inside shulker boxes, with each shulker box corresponding to a different GUI page. The shulker boxes can be arranged based on their page number and compiled to build a functional GUI in-game (block entity GUI). This can then be used to create instances for specified players (chest boat GUI). The manual can be accessed with ``/function ajjgui:__manual``.
+There is also a small library of demo widgets available with ``/function ajjgui:__widget/``. Once obtained, these items can be placed inside shulker boxes, with each shulker box corresponding to a GUI page. The shulker boxes can be arranged based on their page number and placed in the chest.
+
+Running ``/function ajjgui:__compile`` builds the GUI in the bottom container (block entity GUI). This GUI can be used to create instances for specified players (chest boat GUI), with [a dedicated section](#porting-guis-to-players) here.
 
 ## List of GUI Widgets
 
@@ -587,6 +591,9 @@ Block entity GUIs can be used to create instances for specified players. ``/func
     ```
     /function ajjgui:_open {player:[I;-1547620582,-1960489320,-1638997249,1765947055],id:"settings"}
     ```
+
+> [!TIP]
+> The original block entity GUI is not needed for its generated chest boat GUIs to function, but it is still essential for creating new ones or updating them.
 
 > [!NOTE]
 > There is a persistent action bar prompt instructing the user to open their inventory to view the chest boat menu and dismount to cancel. This can be modified or removed using the ``ajjgui:data prompt`` SNBT.
