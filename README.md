@@ -68,7 +68,7 @@ Every item in the container represents a GUI element (e.g., a button). There are
 
 There is also a small library of demo widgets available with ``/function ajjgui:__widget/``. Once obtained, these items can be placed inside shulker boxes, with each shulker box corresponding to a GUI page. The shulker boxes can be arranged based on their page number in the chest.
 
-Running ``/function ajjgui:__compile`` while standing on the chest builds the GUI in the bottom container (block entity GUI). This GUI can be used to create instances unique to specified players (chest boat GUI), with [a dedicated section](#porting-guis-to-players) here.
+Running ``/function ajjgui:__compile`` while standing on the chest builds the GUI in the bottom container (block entity GUI). This GUI can be used to create instances unique to specified players (chest boat GUI), as described in [a dedicated section](#porting-guis-to-players).
 
 ## List of GUI Widgets
 
@@ -248,7 +248,7 @@ where N is the number of states.
 
 ### Radio Button
 
-The *radio button* is a widget that changes between a disabled state item and an enabled state item when clicked. It comes in groups in which only one widget can be enabled at a time, with the remaining widgets being disabled. Each item is specified in the ``ajjgui.disabled`` and ``ajjgui.enabled`` SNBT. The default item is the one initially used upon creation of the widget. Once a *radio button* is clicked, it changes to the item corresponding to its enabled state, and all the other *radio button* widgets with the same group ID change to their disabled state. The group ID of a *radio button* is stored in the ``ajjgui.group`` SNBT. The current state of a *radio button* is stored in the ``ajjgui.state`` SNBT.
+The *radio button* is a widget that switches between a disabled state item and an enabled state item when clicked. It comes in groups in which only one widget can be enabled at a time, with the remaining widgets being disabled. Each item is specified in the ``ajjgui.disabled`` and ``ajjgui.enabled`` SNBT. The default item is the one initially used upon creation of the widget. Once a *radio button* is clicked, it changes to the item corresponding to its enabled state, and all the other *radio button* widgets with the same group ID change to their disabled state. The group ID of a *radio button* is stored in the ``ajjgui.group`` SNBT. The current state of a *radio button* is stored in the ``ajjgui.state`` SNBT.
 
 | Item SNBT           | Default                      | Type           |
 |:--------------------|:-----------------------------|:---------------|
@@ -392,7 +392,7 @@ The *item slot* is a widget that stores items inserted by the player in a given 
 
 ### Scroll Button
 
-The *scroll button* is a widget that cycles one or more lists of static widgets (see note) into their corresponding GUI slot lists when clicked. Each widget list is specified in the ``ajjgui.widgets`` SNBT. The slot list associated with each widget list is specified in the ``ajjgui.slots`` SNBT. The *scroll button* also contains the entire functionality of the *switch*, including the ``ajjgui.items`` and ``ajjgui.state`` SNBT.
+The *scroll button* is a widget that cycles one or more lists of static widgets (see note) into their corresponding GUI slot lists when clicked. Each widget list is specified in the ``ajjgui.widgets`` SNBT. The slot list associated with each widget list is specified in the ``ajjgui.slots`` SNBT. The *scroll button* also provides all of the functionality of the *switch*, including the ``ajjgui.items`` and ``ajjgui.state`` SNBT.
 
 | Item SNBT           | Default                       | Type               |
 |:--------------------|:------------------------------|:-------------------|
@@ -550,7 +550,7 @@ Each of the widgets discussed previously, excluding the *placeholder*, can be ma
 
 ## Locking GUI Widgets
 
-Each of the widgets discussed previously, excluding the *placeholder*, can be made to be partially unresponsive when clicked. This is done by setting the ``ajjgui.lock`` SNBT to a scoreboard tag associated with specific players. This blocks all functionality except for exiting GUIs or running GUI commands.
+Each of the widgets discussed previously, excluding the *placeholder*, can be made to block certain actions when clicked. This is done by setting the ``ajjgui.lock`` SNBT to a scoreboard tag associated with specific players. This blocks all functionality except for exiting GUIs or running GUI commands.
 
 ### Examples
 
@@ -562,7 +562,7 @@ Each of the widgets discussed previously, excluding the *placeholder*, can be ma
 
 ## Porting GUIs to Players
 
-Block entity GUIs can be used to create instances for specified players. ``/function ajjgui:__port {player:<player_uuid>,id:<gui_id>}`` ports the nearest GUI to a player, accessible using ``/function ajjgui:__open {player:<player_uuid>,id:<gui_id>}``. Both commands receive two macro arguments: a player UUID "player" represented as an Int array and a unique GUI ID "id" for the player's GUI. The UUID of the executing player is instead used with ``/function ajjgui:__portself {id:<gui_id>}`` and ``/function ajjgui:__openself {id:<gui_id>}``, which only require a GUI ID.
+Block entity GUIs can be used to create instances for specified players. ``/function ajjgui:__port {player:<player_uuid>,id:<gui_id>}`` ports the nearest GUI to a player, accessible using ``/function ajjgui:__open {player:<player_uuid>,id:<gui_id>}``. Both commands receive two macro arguments: a player UUID "player" represented as an Int array and a unique GUI ID "id" for the player's GUI. The UUID of the executing player is used with ``/function ajjgui:__portself {id:<gui_id>}`` and ``/function ajjgui:__openself {id:<gui_id>}``, which only require a GUI ID.
 
 #### Examples
 
@@ -578,7 +578,7 @@ Block entity GUIs can be used to create instances for specified players. ``/func
     /function ajjgui:_openself {id:"settings"}
     ```
 
-2. By specifying a UUID, players offline or online can be targeted, and a player can open someone else's GUI. For example, player "Ajj" has the UUID ``[I; -1547620582, -1960489320, -1638997249, 1765947055]``. The following command can be used to port the nearest GUI to Ajj. A single underscore is used to hide command feedback:
+2. By specifying a UUID, both offline and online players can be targeted, and a player can open someone else's GUI. For example, player "Ajj" has the UUID ``[I; -1547620582, -1960489320, -1638997249, 1765947055]``. The following command can be used to port the nearest GUI to Ajj. A single underscore is used to hide command feedback:
 
     ```
     /function ajjgui:_port {player:[I;-1547620582,-1960489320,-1638997249,1765947055],id:"settings"}
@@ -613,7 +613,7 @@ If the available widgets do not already support some functionality, the page num
     /scoreboard players set @n[type=minecraft:marker,tag=ajjgui.gui_origin] ajjgui.page 0
     ```
 
-    Then, in the same tick (not required if the above command is run from a widget):
+    Reload is required unless the above command is run from a widget:
 
     ```
     /function ajjgui:_reload
@@ -625,7 +625,7 @@ If the available widgets do not already support some functionality, the page num
     /data modify entity @n[type=minecraft:marker,tag=ajjgui.gui_origin] data.gui[0][{Slot:0b}].id set value "minecraft:stone"
     ```
 
-    Then, in the same tick (not required if the above command is run from a widget):
+    Reload is required unless the above command is run from a widget:
 
     ```
     /function ajjgui:_reload
