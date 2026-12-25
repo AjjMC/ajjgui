@@ -76,7 +76,7 @@ Running ``/function ajjgui:__compile`` while standing on the chest builds the GU
 > Some of the following commands are too long to fit in the chat box and need to be executed using a command block.
 
 > [!IMPORTANT]
-> For custom SNBT, it is important that the right data types are being used (e.g., ``{ajjgui:{exit:1b}}`` and not ``{ajjgui:{exit:1}}``) and that values are within the specified range (e.g., ``{ajjgui:{exit:1b}}`` and not ``{ajjgui:{exit:2b}}``, where ``ajjgui.exit`` here can only be ``0b`` or ``1b``).
+> For custom SNBT, it is important that the correct data types are being used (e.g., ``{ajjgui:{exit:1b}}`` and not ``{ajjgui:{exit:1}}``) and that values are within the specified range (e.g., ``{ajjgui:{exit:1b}}`` and not ``{ajjgui:{exit:2b}}``, where ``ajjgui.exit`` here can only be ``0b`` or ``1b``).
 
 > [!NOTE]
 > The ``ajjgui.command``, ``ajjgui.exit``, ``ajjgui.fixed``, ``ajjgui.lock``, ``ajjgui.page``, and ``ajjgui.relative`` SNBT are covered separately in later sections.
@@ -112,7 +112,7 @@ The *placeholder* is a widget that cannot be interacted with and is used to disp
 
 ### Button
 
-The *button* is a widget that changes the GUI page, exits the GUI and/or runs a GUI command when clicked. More information can be found in the following sections.
+The *button* is a widget that changes the GUI page, exits the GUI, or runs a GUI command when clicked. More information can be found in the following sections.
 
 | Item SNBT           | Default                 | Type           |
 |:--------------------|:------------------------|:---------------|
@@ -248,7 +248,7 @@ where N is the number of states.
 
 ### Radio Button
 
-The *radio button* is a widget that switches between a disabled state item and an enabled state item when clicked. It comes in groups in which only one widget can be enabled at a time, with the remaining widgets being disabled. Each item is specified in the ``ajjgui.disabled`` and ``ajjgui.enabled`` SNBT. The default item is the one initially used upon creation of the widget. Once a *radio button* is clicked, it changes to the item corresponding to its enabled state, and all the other *radio button* widgets with the same group ID change to their disabled state. The group ID of a *radio button* is stored in the ``ajjgui.group`` SNBT. The current state of a *radio button* is stored in the ``ajjgui.state`` SNBT.
+The *radio button* is a widget that switches between a disabled state item and an enabled state item when clicked. *Radio buttons* are organized into groups in which only one widget can be enabled at a time, with the remaining widgets being disabled. Each item is specified in the ``ajjgui.disabled`` and ``ajjgui.enabled`` SNBT. The default item is the one initially used upon creation of the widget. Once a *radio button* is clicked, it changes to the item corresponding to its enabled state, and all the other *radio button* widgets with the same group ID change to their disabled state. The group ID of a *radio button* is stored in the ``ajjgui.group`` SNBT. The current state of a *radio button* is stored in the ``ajjgui.state`` SNBT.
 
 | Item SNBT           | Default                      | Type           |
 |:--------------------|:-----------------------------|:---------------|
@@ -392,7 +392,7 @@ The *item slot* is a widget that stores items inserted by the player in a given 
 
 ### Scroll Button
 
-The *scroll button* is a widget that cycles one or more lists of static widgets (see note) into their corresponding GUI slot lists when clicked. Each widget list is specified in the ``ajjgui.widgets`` SNBT. The slot list associated with each widget list is specified in the ``ajjgui.slots`` SNBT. The *scroll button* also provides all of the functionality of the *switch*, including the ``ajjgui.items`` and ``ajjgui.state`` SNBT.
+The *scroll button* is a widget that cycles one or more lists of static widgets (see note) across corresponding GUI slot lists when clicked. Each widget list is specified in the ``ajjgui.widgets`` SNBT. The slot list associated with each widget list is specified in the ``ajjgui.slots`` SNBT. The *scroll button* also provides all of the functionality of the *switch*, including the ``ajjgui.items`` and ``ajjgui.state`` SNBT.
 
 | Item SNBT           | Default                       | Type               |
 |:--------------------|:------------------------------|:-------------------|
@@ -418,7 +418,7 @@ where L_x and M_y are the numbers of widgets and slots in each widget list and s
 
 #### Examples
 
-1. A *scroll button* cycling 6 buttons across GUI slots 11, 12, 13, and 14. Each button leads to a different page when clicked. There is a single widget list of length 6 and a single slot list of length 4:
+1. A *scroll button* cycling 6 *buttons* across GUI slots 11, 12, 13, and 14. Each button leads to a different page when clicked. There is a single widget list of length 6 and a single slot list of length 4:
 
     ```
     /give @p minecraft:spectral_arrow[minecraft:custom_data={ajjgui:{widget:"scrollbutton",widgets:[[{id:"minecraft:paper",count:1,components:{"minecraft:custom_data":{ajjgui:{widget:"button",page:0b}},"minecraft:item_name":{text:"Select"}}},{id:"minecraft:paper",count:2,components:{"minecraft:custom_data":{ajjgui:{widget:"button",page:1b}},"minecraft:item_name":{text:"Select"}}},{id:"minecraft:paper",count:3,components:{"minecraft:custom_data":{ajjgui:{widget:"button",page:2b}},"minecraft:item_name":{text:"Select"}}},{id:"minecraft:paper",count:4,components:{"minecraft:custom_data":{ajjgui:{widget:"button",page:3b}},"minecraft:item_name":{text:"Select"}}},{id:"minecraft:paper",count:5,components:{"minecraft:custom_data":{ajjgui:{widget:"button",page:4b}},"minecraft:item_name":{text:"Select"}}},{id:"minecraft:paper",count:6,components:{"minecraft:custom_data":{ajjgui:{widget:"button",page:5b}},"minecraft:item_name":{text:"Select"}}}]],slots:[[11b,12b,13b,14b]]}},minecraft:item_name={text:"Next"}]
@@ -437,7 +437,7 @@ where L_x and M_y are the numbers of widgets and slots in each widget list and s
 
 ## Changing GUI Pages
 
-Each of the widgets discussed previously, excluding the *placeholder*, can be made to change the GUI page when clicked. This is done by specifying a page number in the ``ajjgui.page`` SNBT. By default, this value is the index of the shulker box in the chest previously used to compile the GUI, where a value of ``0b`` corresponds to the first page. If the page number matches the number of pages, it wraps to the first page, and negative values may also be used to access pages from the end. The ``ajjgui.relative`` SNBT can be set to ``1b`` so that the value of ``ajjgui.page`` instead increments the page number.
+Each of the widgets discussed previously, excluding the *placeholder*, can be made to change the GUI page when clicked. This is done by specifying a page number in the ``ajjgui.page`` SNBT. By default, this value is the index of the shulker box in the chest previously used to compile the GUI, where a value of ``0b`` corresponds to the first page. If the page number matches or exceeds the number of pages, it wraps to the first page, and negative values may also be used to access pages from the end. The ``ajjgui.relative`` SNBT can be set to ``1b`` so that the value of ``ajjgui.page`` instead increments the page number.
 
 #### Examples
 
@@ -541,7 +541,7 @@ Each of the widgets discussed previously, excluding the *placeholder*, can be ma
     /give @p minecraft:gray_dye[minecraft:custom_data={ajjgui:{widget:"switch",items:[{id:"minecraft:gray_dye",count:1,components:{"minecraft:item_name":{text:"State 0"}}},{id:"minecraft:lime_dye",count:1,components:{"minecraft:item_name":{text:"State 1"}}}],command:"function name:func"}},minecraft:item_name={text:"State 0"}]
     ```
 
-    where the following commands are located in a function ``name:func`` within a map's datapack:
+    The following commands are located in a function ``name:func`` within a map's datapack:
 
     ```
     execute if score @s ajjgui.state matches 0 run say set switch to State 0
@@ -591,7 +591,7 @@ Block entity GUIs can be used to create instances for specified players. ``/func
     ```
 
 > [!TIP]
-> The original block entity GUI is not needed for its generated chest boat GUIs to function, but it is still essential for creating new ones or updating them.
+> The original block entity GUI is not needed for the generated chest boat GUIs to function, but it is still essential for creating new ones or updating them.
 
 > [!NOTE]
 > There is a persistent action bar prompt instructing the user to open their inventory to view the chest boat menu and dismount to cancel. This can be modified or removed using the ``ajjgui:data prompt`` SNBT.
@@ -613,7 +613,7 @@ If the available widgets do not already support some functionality, the page num
     /scoreboard players set @n[type=minecraft:marker,tag=ajjgui.gui_origin] ajjgui.page 0
     ```
 
-    Reload is required unless the above command is run from a widget:
+    A reload is required unless the above command is run from a widget:
 
     ```
     /function ajjgui:_reload
@@ -625,7 +625,7 @@ If the available widgets do not already support some functionality, the page num
     /data modify entity @n[type=minecraft:marker,tag=ajjgui.gui_origin] data.gui[0][{Slot:0b}].id set value "minecraft:stone"
     ```
 
-    Reload is required unless the above command is run from a widget:
+    A reload is required unless the above command is run from a widget:
 
     ```
     /function ajjgui:_reload
