@@ -8,14 +8,6 @@
 >
 > **For any queries, please use the issues section.**
 
-<p align = "center">
-  <img src="repo/gui.gif" width="350">
-</p>
-
-<p align = "center">
-  <i>A GUI made entirely in-game, in just minutes.</i>
-</p>
-
 ## Overview
 
 This datapack allows mapmakers to create item-based GUIs in-game by placing items with custom SNBT inside containers. Each item functions as a graphical widget with predefined properties, so creating a GUI requires no coding or datapack file modifications. The datapack supports two types of GUIs:
@@ -186,14 +178,6 @@ where N is the number of states.
     /give @p minecraft:black_stained_glass_pane[minecraft:custom_data={ajjgui:{widget:"counter",values:[16,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],state:15}},minecraft:item_name={text:"Counter Value"}] 16
     ```
 
-<p align = "center">
-  <img src="repo/counter.gif" width="350">
-</p>
-
-<p align = "center">
-  <i>Illustration of Example 1.</i>
-</p>
-
 ### Switch
 
 The *switch* is a widget that changes to a different item when clicked, following an item sequence. The item sequence is specified in the ``ajjgui.items`` SNBT. The default item is the one initially used upon creation of the widget. Once a *switch* in its default state is clicked, it changes to the second item in the list and so on. The first item is not used until the end of the first cycle. After one cycle, the first item is always used instead of the default one. The current state of a *switch* is stored in the ``ajjgui.state`` SNBT.
@@ -237,14 +221,6 @@ where N is the number of states.
     ```
     /give @p minecraft:lime_dye[minecraft:custom_data={ajjgui:{widget:"switch",items:[{id:"minecraft:lime_dye",count:1,components:{"minecraft:item_name":{text:"State 1"}}},{id:"minecraft:gray_dye",count:1,components:{"minecraft:item_name":{text:"State 0"}}}],state:1}},minecraft:item_name={text:"State 1"}]
     ```
-
-<p align = "center">
-  <img src="repo/switch.gif" width="350">
-</p>
-
-<p align = "center">
-  <i>Illustration of Example 1.</i>
-</p>
 
 ### Radio Button
 
@@ -290,14 +266,6 @@ The *radio button* is a widget that switches between a disabled state item and a
     /give @p minecraft:lime_dye[minecraft:custom_data={ajjgui:{widget:"radiobutton",disabled:{id:"minecraft:gray_dye",count:1,components:{"minecraft:item_name":{text:"Disabled"}}},enabled:{id:"minecraft:lime_dye",count:1,components:{"minecraft:item_name":{text:"Enabled"}}},group:0b,state:1}},minecraft:item_name={text:"Enabled"}]
     ```
 
-<p align = "center">
-  <img src="repo/radiobutton.gif" width="350">
-</p>
-
-<p align = "center">
-  <i>Illustration of Example 1.</i>
-</p>
-
 ### Item Bin
 
 The *item bin* is a widget that clears all items inserted by the player in a given GUI slot.
@@ -325,14 +293,6 @@ The *item bin* is a widget that clears all items inserted by the player in a giv
     ```
     /give @p minecraft:bucket[minecraft:custom_data={ajjgui:{widget:"itembin"}},minecraft:item_name={text:"Item Bin"}]
     ```
-
-<p align = "center">
-  <img src="repo/itembin.gif" width="350">
-</p>
-
-<p align = "center">
-  <i>Illustration of Example 1.</i>
-</p>
 
 > [!IMPORTANT]
 > The *item bin* has a built-in cooldown of 0.4 seconds.
@@ -379,14 +339,6 @@ The *item slot* is a widget that stores items inserted by the player in a given 
     /give @p minecraft:diamond[minecraft:custom_data={ajjgui:{widget:"itemslot",placeholder:{id:"minecraft:gray_stained_glass_pane",count:1,components:{"minecraft:item_name":{text:"Empty"}}},state:1}}]
     ```
 
-<p align = "center">
-  <img src="repo/itemslot.gif" width="350">
-</p>
-
-<p align = "center">
-  <i>Illustration of Example 1.</i>
-</p>
-
 > [!IMPORTANT]
 > The *item slot* has a built-in cooldown of 0.4 seconds.
 
@@ -423,14 +375,6 @@ where L_x and M_y are the numbers of widgets and slots in each widget list and s
     ```
     /give @p minecraft:spectral_arrow[minecraft:custom_data={ajjgui:{widget:"scrollbutton",widgets:[[{id:"minecraft:paper",count:1,components:{"minecraft:custom_data":{ajjgui:{widget:"button",page:0b}},"minecraft:item_name":{text:"Select"}}},{id:"minecraft:paper",count:2,components:{"minecraft:custom_data":{ajjgui:{widget:"button",page:1b}},"minecraft:item_name":{text:"Select"}}},{id:"minecraft:paper",count:3,components:{"minecraft:custom_data":{ajjgui:{widget:"button",page:2b}},"minecraft:item_name":{text:"Select"}}},{id:"minecraft:paper",count:4,components:{"minecraft:custom_data":{ajjgui:{widget:"button",page:3b}},"minecraft:item_name":{text:"Select"}}},{id:"minecraft:paper",count:5,components:{"minecraft:custom_data":{ajjgui:{widget:"button",page:4b}},"minecraft:item_name":{text:"Select"}}},{id:"minecraft:paper",count:6,components:{"minecraft:custom_data":{ajjgui:{widget:"button",page:5b}},"minecraft:item_name":{text:"Select"}}}]],slots:[[11b,12b,13b,14b]]}},minecraft:item_name={text:"Next"}]
     ```
-
-<p align = "center">
-  <img src="repo/scrollbutton.gif" width="350">
-</p>
-
-<p align = "center">
-  <i>Illustration of Example 1.</i>
-</p>
 
 > [!IMPORTANT]
 > The *scroll button* only supports the *placeholder*, *button*, and *item bin* widgets.
